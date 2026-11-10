@@ -1,0 +1,1322 @@
+[
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień piersiowy większy?",
+    "opts": [
+      "głowa i górna część bocznej powierzchni strzałki",
+      "nadkłykieć boczny kości ramiennej",
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy",
+      "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień piersiowy większy?",
+    "opts": [
+      "grzebień guzka większego kości ramiennej",
+      "podstawa II kości śródręcza (czasem także III)",
+      "guzowatość V kości śródstopia",
+      "boczna powierzchnia środkowej części kości promieniowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień czworoboczny?",
+    "opts": [
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+      "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień czworoboczny?",
+    "opts": [
+      "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+      "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+      "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+      "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień najszerszy grzbietu?",
+    "opts": [
+      "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+      "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+      "grzebień nadkłykciowy boczny kości ramiennej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień najszerszy grzbietu?",
+    "opts": [
+      "wyrostek łokciowy kości łokciowej",
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień naramienny?",
+    "opts": [
+      "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia",
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy",
+      "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej",
+      "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień naramienny?",
+    "opts": [
+      "krętarz mniejszy kości udowej",
+      "guzowatość naramienna kości ramiennej",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "podstawa II kości śródręcza (czasem także III)"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień dwugłowy ramienia?",
+    "opts": [
+      "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+      "nadkłykieć przyśrodkowy kości ramiennej",
+      "grzebień biodrowy i więzadło biodrowo-lędźwiowe",
+      "spojenie łonowe i grzebień łonowy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień dwugłowy ramienia?",
+    "opts": [
+      "kość klinowata przyśrodkowa i podstawa I kości śródstopia",
+      "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+      "głowa kości strzałkowej",
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień trójgłowy ramienia?",
+    "opts": [
+      "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+      "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+      "głowa i górna część bocznej powierzchni strzałki",
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień trójgłowy ramienia?",
+    "opts": [
+      "wyrostek łokciowy kości łokciowej",
+      "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej",
+      "podstawy paliczków dalszych palców II–V stopy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prosty brzucha?",
+    "opts": [
+      "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej",
+      "spojenie łonowe i grzebień łonowy"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prosty brzucha?",
+    "opts": [
+      "przednia powierzchnia krętarza większego kości udowej",
+      "kresa grzebieniowa kości udowej",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "podstawa I kości śródręcza"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięśnie skośne brzucha?",
+    "opts": [
+      "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+      "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+      "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięśnie skośne brzucha?",
+    "opts": [
+      "podstawy paliczków dalszych palców II–V stopy",
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "podstawa II kości śródręcza (czasem także III)",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień pośladkowy wielki?",
+    "opts": [
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+      "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+      "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+      "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień pośladkowy wielki?",
+    "opts": [
+      "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+      "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+      "XII żebro i wyrostki poprzeczne kręgów L1–L4"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień czworogłowy uda?",
+    "opts": [
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+      "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+      "guz kulszowy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień czworogłowy uda?",
+    "opts": [
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki",
+      "boczna powierzchnia środkowej części kości promieniowej",
+      "podstawa I kości śródręcza"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień dwugłowy uda?",
+    "opts": [
+      "trzon kości łonowej poniżej guzka łonowego",
+      "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+      "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień dwugłowy uda?",
+    "opts": [
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+      "boczna powierzchnia środkowej części kości promieniowej",
+      "głowa kości strzałkowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień brzuchaty łydki?",
+    "opts": [
+      "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+      "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+      "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień brzuchaty łydki?",
+    "opts": [
+      "grzbietowa powierzchnia podstawy III kości śródręcza",
+      "kąt górny i górna część brzegu przyśrodkowego łopatki",
+      "guz piętowy przez ścięgno piętowe (Achillesa)",
+      "troczek zginaczy i rozcięgno dłoniowe"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz promieniowy nadgarstka?",
+    "opts": [
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy",
+      "trzon i gałąź dolna kości łonowej",
+      "kolec biodrowy przedni górny",
+      "grzebień nadkłykciowy boczny kości ramiennej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz promieniowy nadgarstka?",
+    "opts": [
+      "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+      "podstawa II kości śródręcza (czasem także III)",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+      "górny brzeg krętarza większego kości udowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz łokciowy nadgarstka?",
+    "opts": [
+      "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+      "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz łokciowy nadgarstka?",
+    "opts": [
+      "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik promieniowy długi nadgarstka?",
+    "opts": [
+      "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "dolna część bocznej powierzchni strzałki",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+      "grzebień nadkłykciowy boczny kości ramiennej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik promieniowy długi nadgarstka?",
+    "opts": [
+      "podstawa paliczka dalszego kciuka",
+      "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej",
+      "grzbietowa powierzchnia podstawy II kości śródręcza",
+      "kresa chropawa kości udowej i guzek przywodziciela"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik łokciowy nadgarstka?",
+    "opts": [
+      "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+      "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+      "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "grzebień nadkłykciowy boczny kości ramiennej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik łokciowy nadgarstka?",
+    "opts": [
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)",
+      "rozcięgno grzbietowe palca II ręki",
+      "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz powierzchowny palców?",
+    "opts": [
+      "powierzchnia miedniczna kości krzyżowej",
+      "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+      "wyrostki kolczyste kręgów Th2–Th5",
+      "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz powierzchowny palców?",
+    "opts": [
+      "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej",
+      "podstawy paliczków dalszych palców II–V ręki",
+      "boczne brzegi paliczków środkowych palców II–V",
+      "przyśrodkowa powierzchnia krętarza większego kości udowej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz długi kciuka?",
+    "opts": [
+      "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+      "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+      "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz długi kciuka?",
+    "opts": [
+      "podstawa paliczka dalszego kciuka",
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+      "kresa grzebieniowa i górna część kresy chropawej kości udowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień piszczelowy przedni?",
+    "opts": [
+      "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+      "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+      "trzon i gałąź dolna kości łonowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień piszczelowy przedni?",
+    "opts": [
+      "kość klinowata przyśrodkowa i podstawa I kości śródstopia",
+      "grzbietowa powierzchnia podstawy II kości śródręcza",
+      "XII żebro i wyrostki poprzeczne kręgów L1–L4",
+      "podstawa II kości śródręcza (czasem także III)"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień piszczelowy tylny?",
+    "opts": [
+      "trzon kości łonowej poniżej guzka łonowego",
+      "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+      "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+      "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień piszczelowy tylny?",
+    "opts": [
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień strzałkowy długi?",
+    "opts": [
+      "głowa i górna część bocznej powierzchni strzałki",
+      "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+      "nadkłykieć boczny kości ramiennej",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień strzałkowy długi?",
+    "opts": [
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "guzowatość naramienna kości ramiennej",
+      "górny brzeg krętarza większego kości udowej",
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień strzałkowy krótki?",
+    "opts": [
+      "dolna część bocznej powierzchni strzałki",
+      "grzebień nadkłykciowy boczny kości ramiennej",
+      "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI",
+      "grzebień kości łonowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień strzałkowy krótki?",
+    "opts": [
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+      "podstawa paliczka dalszego palucha",
+      "guzowatość V kości śródstopia",
+      "tylna powierzchnia kłykcia przyśrodkowego piszczeli"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień płaszczkowaty?",
+    "opts": [
+      "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+      "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli",
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+      "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień płaszczkowaty?",
+    "opts": [
+      "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+      "boczna powierzchnia krętarza większego kości udowej",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+      "guz piętowy przez ścięgno piętowe (Achillesa)"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik długi palców?",
+    "opts": [
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+      "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+      "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik długi palców?",
+    "opts": [
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "rozcięgna grzbietowe palców II–V ręki",
+      "troczek zginaczy i rozcięgno dłoniowe",
+      "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik grzbietu?",
+    "opts": [
+      "wspólne ścięgno na kości krzyżowej, grzebieniu biodrowym i wyrostkach kolczystych dolnych kręgów",
+      "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+      "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik grzbietu?",
+    "opts": [
+      "troczek zginaczy i rozcięgno dłoniowe",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki",
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)",
+      "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień równoległoboczny większy?",
+    "opts": [
+      "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+      "spojenie łonowe i grzebień łonowy",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "wyrostki kolczyste kręgów Th2–Th5"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień równoległoboczny większy?",
+    "opts": [
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "tylna powierzchnia kłykcia przyśrodkowego piszczeli",
+      "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+      "głowa kości strzałkowej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień dźwigacz łopatki?",
+    "opts": [
+      "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli",
+      "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "nadkłykieć przyśrodkowy kości ramiennej",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień dźwigacz łopatki?",
+    "opts": [
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+      "kąt górny i górna część brzegu przyśrodkowego łopatki",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień wielodzielny?",
+    "opts": [
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+      "przednia i boczna powierzchnia trzonu kości udowej",
+      "trzon i gałąź dolna kości łonowej",
+      "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień wielodzielny?",
+    "opts": [
+      "górny brzeg krętarza większego kości udowej",
+      "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej",
+      "głowa kości strzałkowej",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień czworoboczny lędźwi?",
+    "opts": [
+      "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+      "grzebień biodrowy i więzadło biodrowo-lędźwiowe",
+      "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień czworoboczny lędźwi?",
+    "opts": [
+      "XII żebro i wyrostki poprzeczne kręgów L1–L4",
+      "podstawy paliczków dalszych palców II–V stopy",
+      "tylna powierzchnia kłykcia przyśrodkowego piszczeli",
+      "górne brzegi żeber II–V"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zębaty tylny górny?",
+    "opts": [
+      "trzon kości łonowej poniżej guzka łonowego",
+      "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zębaty tylny górny?",
+    "opts": [
+      "górne brzegi żeber II–V",
+      "guz piętowy przez ścięgno piętowe (Achillesa)",
+      "górny brzeg krętarza większego kości udowej",
+      "podstawy paliczków dalszych palców II–V stopy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień pośladkowy średni?",
+    "opts": [
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+      "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień pośladkowy średni?",
+    "opts": [
+      "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+      "boczna powierzchnia krętarza większego kości udowej",
+      "boczne brzegi paliczków środkowych palców II–V"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień pośladkowy mały?",
+    "opts": [
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+      "guz kulszowy",
+      "kolec biodrowy przedni górny",
+      "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień pośladkowy mały?",
+    "opts": [
+      "przednia powierzchnia krętarza większego kości udowej",
+      "podstawa paliczka dalszego palucha",
+      "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień biodrowo-lędźwiowy?",
+    "opts": [
+      "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+      "trzon kości łonowej poniżej guzka łonowego"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień biodrowo-lędźwiowy?",
+    "opts": [
+      "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "górny brzeg krętarza większego kości udowej",
+      "krętarz mniejszy kości udowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień gruszkowaty?",
+    "opts": [
+      "powierzchnia miedniczna kości krzyżowej",
+      "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+      "górno-boczna powierzchnia kości piętowej",
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień gruszkowaty?",
+    "opts": [
+      "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy",
+      "guzowatość V kości śródstopia",
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "górny brzeg krętarza większego kości udowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zasłaniacz wewnętrzny?",
+    "opts": [
+      "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy",
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "grzebień kości łonowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zasłaniacz wewnętrzny?",
+    "opts": [
+      "przyśrodkowa powierzchnia krętarza większego kości udowej",
+      "podstawy paliczków dalszych palców II–V stopy",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień naprężacz powięzi szerokiej?",
+    "opts": [
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+      "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+      "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień naprężacz powięzi szerokiej?",
+    "opts": [
+      "kresa grzebieniowa i górna część kresy chropawej kości udowej",
+      "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień ramienno-promieniowy?",
+    "opts": [
+      "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+      "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+      "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień ramienno-promieniowy?",
+    "opts": [
+      "tylna powierzchnia kłykcia przyśrodkowego piszczeli",
+      "guzowatość naramienna kości ramiennej",
+      "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień nawrotny obły?",
+    "opts": [
+      "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+      "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+      "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+      "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień nawrotny obły?",
+    "opts": [
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)",
+      "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+      "boczna powierzchnia środkowej części kości promieniowej",
+      "rozcięgno grzbietowe palca II ręki"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień nawrotny czworoboczny?",
+    "opts": [
+      "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni",
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+      "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień nawrotny czworoboczny?",
+    "opts": [
+      "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+      "górne brzegi żeber II–V",
+      "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień odwracacz?",
+    "opts": [
+      "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+      "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+      "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej",
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień odwracacz?",
+    "opts": [
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej",
+      "krętarz mniejszy kości udowej",
+      "kresa chropawa kości udowej i guzek przywodziciela",
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień dłoniowy długi?",
+    "opts": [
+      "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+      "górno-boczna powierzchnia kości piętowej",
+      "nadkłykieć przyśrodkowy kości ramiennej",
+      "guz kulszowy"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień dłoniowy długi?",
+    "opts": [
+      "troczek zginaczy i rozcięgno dłoniowe",
+      "wyrostek łokciowy kości łokciowej",
+      "głowa kości strzałkowej",
+      "podstawa paliczka bliższego kciuka"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz głęboki palców?",
+    "opts": [
+      "grzebień biodrowy i więzadło biodrowo-lędźwiowe",
+      "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+      "trzon i gałąź dolna kości łonowej",
+      "trzon kości łonowej poniżej guzka łonowego"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz głęboki palców?",
+    "opts": [
+      "podstawy paliczków dalszych palców II–V ręki",
+      "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)",
+      "krętarz mniejszy kości udowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik palców?",
+    "opts": [
+      "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+      "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+      "powierzchnia miedniczna kości krzyżowej",
+      "nadkłykieć boczny kości ramiennej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik palców?",
+    "opts": [
+      "górne brzegi żeber II–V",
+      "rozcięgno grzbietowe palca V ręki",
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej",
+      "rozcięgna grzbietowe palców II–V ręki"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik palca małego?",
+    "opts": [
+      "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+      "nadkłykieć boczny kości ramiennej",
+      "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik palca małego?",
+    "opts": [
+      "kość klinowata przyśrodkowa i podstawa I kości śródstopia",
+      "rozcięgno grzbietowe palca V ręki",
+      "górny brzeg krętarza większego kości udowej",
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik wskaziciela?",
+    "opts": [
+      "tylna powierzchnia dalszej części kości łokciowej i błona międzykostna przedramienia",
+      "powierzchnia miedniczna kości krzyżowej",
+      "grzebień biodrowy i więzadło biodrowo-lędźwiowe",
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik wskaziciela?",
+    "opts": [
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+      "przyśrodkowa powierzchnia krętarza większego kości udowej",
+      "kresa chropawa kości udowej i guzek przywodziciela",
+      "rozcięgno grzbietowe palca II ręki"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik promieniowy krótki nadgarstka?",
+    "opts": [
+      "nadkłykieć boczny kości ramiennej",
+      "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+      "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik promieniowy krótki nadgarstka?",
+    "opts": [
+      "podstawa I kości śródręcza",
+      "grzbietowa powierzchnia podstawy III kości śródręcza",
+      "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień odwodziciel długi kciuka?",
+    "opts": [
+      "dolna część bocznej powierzchni strzałki",
+      "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+      "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+      "nadkłykieć boczny kości ramiennej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień odwodziciel długi kciuka?",
+    "opts": [
+      "podstawa I kości śródręcza",
+      "guzowatość V kości śródstopia",
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "przednia powierzchnia dalszej jednej czwartej kości promieniowej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik krótki kciuka?",
+    "opts": [
+      "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia",
+      "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+      "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni",
+      "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik krótki kciuka?",
+    "opts": [
+      "rozcięgno grzbietowe palca V ręki",
+      "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+      "kość klinowata przyśrodkowa i podstawa I kości śródstopia",
+      "podstawa paliczka bliższego kciuka"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik długi kciuka?",
+    "opts": [
+      "górno-boczna powierzchnia kości piętowej",
+      "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+      "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+      "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik długi kciuka?",
+    "opts": [
+      "krętarz mniejszy kości udowej",
+      "podstawa paliczka dalszego kciuka",
+      "grzbietowa powierzchnia podstawy II kości śródręcza",
+      "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prosty uda?",
+    "opts": [
+      "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+      "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+      "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prosty uda?",
+    "opts": [
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki",
+      "podstawa II kości śródręcza (czasem także III)"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień obszerny boczny?",
+    "opts": [
+      "powierzchnia miedniczna kości krzyżowej",
+      "krętarz większy i warga boczna kresy chropawej kości udowej",
+      "kolec biodrowy przedni górny",
+      "guz kulszowy"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień obszerny boczny?",
+    "opts": [
+      "grzbietowa powierzchnia podstawy III kości śródręcza",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki",
+      "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy",
+      "boczna część obojczyka, wyrostek barkowy i grzebień łopatki"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień obszerny przyśrodkowy?",
+    "opts": [
+      "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+      "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+      "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+      "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień obszerny przyśrodkowy?",
+    "opts": [
+      "rzepka i guzowatość piszczeli przez więzadło rzepki",
+      "boczna powierzchnia krętarza większego kości udowej",
+      "boczna powierzchnia środkowej części kości promieniowej",
+      "podstawa paliczka dalszego kciuka"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień obszerny pośredni?",
+    "opts": [
+      "przednia i boczna powierzchnia trzonu kości udowej",
+      "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni",
+      "wyrostki kolczyste kręgów Th2–Th5",
+      "spojenie łonowe i grzebień łonowy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień obszerny pośredni?",
+    "opts": [
+      "rozcięgno grzbietowe palca II ręki",
+      "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+      "podstawa paliczka dalszego palucha",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień krawiecki?",
+    "opts": [
+      "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+      "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+      "kolec biodrowy przedni górny",
+      "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień krawiecki?",
+    "opts": [
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+      "troczek zginaczy i rozcięgno dłoniowe",
+      "głowa kości strzałkowej",
+      "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień smukły?",
+    "opts": [
+      "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+      "krętarz większy i warga boczna kresy chropawej kości udowej",
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+      "trzon i gałąź dolna kości łonowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień smukły?",
+    "opts": [
+      "troczek zginaczy i rozcięgno dłoniowe",
+      "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)",
+      "rzepka i guzowatość piszczeli przez więzadło rzepki"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień przywodziciel długi?",
+    "opts": [
+      "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+      "trzon kości łonowej poniżej guzka łonowego",
+      "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+      "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień przywodziciel długi?",
+    "opts": [
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "przyśrodkowa powierzchnia krętarza większego kości udowej",
+      "podstawa II kości śródręcza (czasem także III)",
+      "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień przywodziciel krótki?",
+    "opts": [
+      "trzon i gałąź dolna kości łonowej",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+      "grzebień nadkłykciowy boczny kości ramiennej",
+      "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień przywodziciel krótki?",
+    "opts": [
+      "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+      "kresa grzebieniowa i górna część kresy chropawej kości udowej",
+      "grzebień guzka większego kości ramiennej"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień przywodziciel wielki?",
+    "opts": [
+      "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "grzebień kości łonowej",
+      "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień przywodziciel wielki?",
+    "opts": [
+      "podstawa II kości śródręcza (czasem także III)",
+      "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+      "wyrostek łokciowy kości łokciowej",
+      "kresa chropawa kości udowej i guzek przywodziciela"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień grzebieniowy?",
+    "opts": [
+      "głowa i górna część bocznej powierzchni strzałki",
+      "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+      "przednia i boczna powierzchnia trzonu kości udowej",
+      "grzebień kości łonowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień grzebieniowy?",
+    "opts": [
+      "podstawa paliczka dalszego palucha",
+      "kresa grzebieniowa kości udowej",
+      "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)",
+      "boczna powierzchnia środkowej części kości promieniowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień półścięgnisty?",
+    "opts": [
+      "guz kulszowy",
+      "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+      "grzebień nadkłykciowy boczny kości ramiennej",
+      "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień półścięgnisty?",
+    "opts": [
+      "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)",
+      "kresa grzebieniowa kości udowej",
+      "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+      "podstawa paliczka dalszego kciuka"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień półbłoniasty?",
+    "opts": [
+      "guz kulszowy",
+      "spojenie łonowe i grzebień łonowy",
+      "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+      "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień półbłoniasty?",
+    "opts": [
+      "grzbietowa powierzchnia podstawy III kości śródręcza",
+      "głowa kości strzałkowej",
+      "podstawy paliczków dalszych palców II–V ręki",
+      "tylna powierzchnia kłykcia przyśrodkowego piszczeli"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień podeszwowy?",
+    "opts": [
+      "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+      "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+      "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+      "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień podeszwowy?",
+    "opts": [
+      "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+      "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+      "kresa grzebieniowa kości udowej",
+      "górne brzegi żeber II–V"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz długi palców?",
+    "opts": [
+      "tylna powierzchnia dalszej części kości łokciowej i błona międzykostna przedramienia",
+      "dolne dwie trzecie tylnej powierzchni strzałki i błona międzykostna goleni",
+      "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego",
+      "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni"
+    ],
+    "ans": 2
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz długi palców?",
+    "opts": [
+      "ścięgna prostownika długiego palców II–IV stopy",
+      "podstawy paliczków dalszych palców II–V stopy",
+      "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+      "boczna powierzchnia środkowej części kości promieniowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień zginacz długi palucha?",
+    "opts": [
+      "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+      "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni",
+      "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+      "dolne dwie trzecie tylnej powierzchni strzałki i błona międzykostna goleni"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień zginacz długi palucha?",
+    "opts": [
+      "podstawa paliczka dalszego palucha",
+      "rozcięgno grzbietowe palca V ręki",
+      "grzbietowa powierzchnia podstawy V kości śródręcza",
+      "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym"
+    ],
+    "ans": 0
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik długi palucha?",
+    "opts": [
+      "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+      "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+      "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+      "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik długi palucha?",
+    "opts": [
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "podstawa paliczka dalszego palucha",
+      "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+      "ścięgna prostownika długiego palców II–IV stopy"
+    ],
+    "ans": 1
+  },
+  {
+    "q": "Gdzie znajduje się przyczep początkowy mięśnia mięsień prostownik krótki palców?",
+    "opts": [
+      "powierzchnia miedniczna kości krzyżowej",
+      "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+      "grzebień biodrowy i więzadło biodrowo-lędźwiowe",
+      "górno-boczna powierzchnia kości piętowej"
+    ],
+    "ans": 3
+  },
+  {
+    "q": "Gdzie znajduje się przyczep końcowy mięśnia mięsień prostownik krótki palców?",
+    "opts": [
+      "ścięgna prostownika długiego palców II–IV stopy",
+      "grzebień guzka większego kości ramiennej",
+      "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+      "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza"
+    ],
+    "ans": 0
+  }
+]

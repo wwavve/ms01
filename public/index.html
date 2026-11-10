@@ -88,6 +88,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .hist small { color: var(--muted); }
 .confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--bad-bg); border-radius: 10px; padding: 10px 12px; }
 
+/* tabs */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); border-radius: 12px; padding: 4px; flex: none; }
+.tab { border: 0; background: transparent; border-radius: 9px; min-height: 44px; font-weight: 700; cursor: pointer; color: var(--muted); }
+.tab.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 /* quiz */
 #quiz-view { padding-block: 10px 40px; gap: 12px; }
 .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -182,11 +186,16 @@ details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   .fb { font-size: clamp(.95rem, 2.4vh, 1.3rem); padding: 8px 12px; }
   .navrow { flex: none; gap: 8px; }
   .navrow .btn { min-height: 60px; font-size: 1.1rem; padding: 6px 10px; }
+  .tab { min-height: 48px; font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .opt, .btn { transition: background .15s, border-color .15s; } }
 </style>
 
 <main class="wrap" id="quiz-view">
+  <header class="tabs" role="tablist" aria-label="Zestaw pytań">
+    <button class="tab on" role="tab" data-deck="egz" aria-selected="true" type="button">Egz</button>
+    <button class="tab" role="tab" data-deck="przyczepy" aria-selected="false" type="button">Przyczepy</button>
+  </header>
   <div class="top">
     <button class="btn small" id="q-new" type="button">Nowa sesja</button>
     <button class="btn small" id="q-wrong" type="button">Błędne</button>
@@ -254,7 +263,7 @@ details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 </aside>
 
 <script>
-const questions = [
+const questionsEgz = [
   {
     q: "Czym w swojej budowie różni się kręg szczytowy od innych kręgów szyjnych?",
     opts: ["Brakiem typowego trzonu.", "Występowaniem otworów w wyrostkach poprzecznych.", "Brakiem powierzchni stawowych do połączenia z kręgiem obrotowym.", "Występowaniem struktury zwanej zębem do połączenia z kręgiem obrotowym."],
@@ -1392,8 +1401,1335 @@ const questions = [
   }
 ];
 
+const questionsPrz = [
+ {
+  "q": "Przyczep początkowy – mięsień piersiowy większy?",
+  "opts": [
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+   "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI",
+   "wyrostki kolczyste kręgów Th2–Th5"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień piersiowy większy?",
+  "opts": [
+   "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+   "górne brzegi żeber II–V",
+   "kąt górny i górna część brzegu przyśrodkowego łopatki",
+   "grzebień guzka większego kości ramiennej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień czworoboczny?",
+  "opts": [
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+   "guzki tylne wyrostków poprzecznych kręgów C1–C4"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień czworoboczny?",
+  "opts": [
+   "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+   "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej",
+   "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+   "XII żebro i wyrostki poprzeczne kręgów L1–L4"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień najszerszy grzbietu?",
+  "opts": [
+   "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "grzebień biodrowy i więzadło biodrowo-lędźwiowe"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień najszerszy grzbietu?",
+  "opts": [
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+   "kąt górny i górna część brzegu przyśrodkowego łopatki",
+   "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej",
+   "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień naramienny?",
+  "opts": [
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+   "nadkłykieć boczny kości ramiennej",
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+   "grzebień nadkłykciowy boczny kości ramiennej"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień naramienny?",
+  "opts": [
+   "troczek zginaczy i rozcięgno dłoniowe",
+   "grzbietowa powierzchnia podstawy III kości śródręcza",
+   "podstawa II kości śródręcza (czasem także III)",
+   "guzowatość naramienna kości ramiennej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień dwugłowy ramienia?",
+  "opts": [
+   "guzek nadpanewkowy łopatki (głowa długa) i wyrostek kruczy łopatki (głowa krótka)",
+   "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+   "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień dwugłowy ramienia?",
+  "opts": [
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "guzowatość naramienna kości ramiennej",
+   "podstawa II kości śródręcza (czasem także III)",
+   "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień trójgłowy ramienia?",
+  "opts": [
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+   "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+   "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień trójgłowy ramienia?",
+  "opts": [
+   "podstawy paliczków dalszych palców II–V ręki",
+   "wyrostek łokciowy kości łokciowej",
+   "grzbietowa powierzchnia podstawy III kości śródręcza",
+   "rozcięgno grzbietowe palca V ręki"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prosty brzucha?",
+  "opts": [
+   "spojenie łonowe i grzebień łonowy",
+   "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI",
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prosty brzucha?",
+  "opts": [
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+   "XII żebro i wyrostki poprzeczne kręgów L1–L4",
+   "górne brzegi żeber II–V",
+   "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięśnie skośne brzucha?",
+  "opts": [
+   "spojenie łonowe i grzebień łonowy",
+   "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+   "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+   "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięśnie skośne brzucha?",
+  "opts": [
+   "górne brzegi żeber II–V",
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+   "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)",
+   "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień pośladkowy wielki?",
+  "opts": [
+   "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+   "guz kulszowy",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+   "trzon i gałąź dolna kości łonowej"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień pośladkowy wielki?",
+  "opts": [
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "krętarz mniejszy kości udowej",
+   "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+   "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień czworogłowy uda?",
+  "opts": [
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+   "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+   "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień czworogłowy uda?",
+  "opts": [
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "kresa grzebieniowa i górna część kresy chropawej kości udowej",
+   "tylna powierzchnia kłykcia przyśrodkowego piszczeli"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień dwugłowy uda?",
+  "opts": [
+   "powierzchnia miedniczna kości krzyżowej",
+   "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+   "grzebień kości łonowej",
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień dwugłowy uda?",
+  "opts": [
+   "głowa kości strzałkowej",
+   "krętarz mniejszy kości udowej",
+   "kresa grzebieniowa kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień brzuchaty łydki?",
+  "opts": [
+   "górno-boczna powierzchnia kości piętowej",
+   "głowa i górna część bocznej powierzchni strzałki",
+   "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+   "dolna część bocznej powierzchni strzałki"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień brzuchaty łydki?",
+  "opts": [
+   "guz piętowy przez ścięgno piętowe (Achillesa)",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "podstawa paliczka dalszego palucha"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz promieniowy nadgarstka?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy",
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz promieniowy nadgarstka?",
+  "opts": [
+   "guzowatość naramienna kości ramiennej",
+   "podstawa II kości śródręcza (czasem także III)",
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "wyrostek łokciowy kości łokciowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz łokciowy nadgarstka?",
+  "opts": [
+   "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+   "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz łokciowy nadgarstka?",
+  "opts": [
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+   "wyrostek łokciowy kości łokciowej",
+   "boczna powierzchnia środkowej części kości promieniowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik promieniowy długi nadgarstka?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "grzebień nadkłykciowy boczny kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik promieniowy długi nadgarstka?",
+  "opts": [
+   "grzbietowa powierzchnia podstawy V kości śródręcza",
+   "rozcięgna grzbietowe palców II–V ręki",
+   "podstawa I kości śródręcza",
+   "grzbietowa powierzchnia podstawy II kości śródręcza"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik łokciowy nadgarstka?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej",
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+   "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+   "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik łokciowy nadgarstka?",
+  "opts": [
+   "boczna powierzchnia środkowej części kości promieniowej",
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "grzbietowa powierzchnia podstawy V kości śródręcza",
+   "podstawa paliczka bliższego kciuka"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz powierzchowny palców?",
+  "opts": [
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+   "nadkłykieć boczny kości ramiennej",
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz powierzchowny palców?",
+  "opts": [
+   "boczne brzegi paliczków środkowych palców II–V",
+   "guzowatość naramienna kości ramiennej",
+   "podstawy paliczków dalszych palców II–V ręki",
+   "rozcięgna grzbietowe palców II–V ręki"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz długi kciuka?",
+  "opts": [
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+   "tylna powierzchnia dalszej części kości łokciowej i błona międzykostna przedramienia"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz długi kciuka?",
+  "opts": [
+   "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+   "rozcięgno grzbietowe palca V ręki",
+   "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej",
+   "podstawa paliczka dalszego kciuka"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień piszczelowy przedni?",
+  "opts": [
+   "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+   "górno-boczna powierzchnia kości piętowej",
+   "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+   "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień piszczelowy przedni?",
+  "opts": [
+   "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+   "podstawy paliczków dalszych palców II–V stopy",
+   "kość klinowata przyśrodkowa i podstawa I kości śródstopia",
+   "podstawa paliczka dalszego palucha"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień piszczelowy tylny?",
+  "opts": [
+   "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego",
+   "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+   "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+   "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień piszczelowy tylny?",
+  "opts": [
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+   "podstawa paliczka dalszego palucha"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień strzałkowy długi?",
+  "opts": [
+   "głowa i górna część bocznej powierzchni strzałki",
+   "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego",
+   "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+   "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień strzałkowy długi?",
+  "opts": [
+   "guzowatość V kości śródstopia",
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "podstawa paliczka dalszego palucha",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień strzałkowy krótki?",
+  "opts": [
+   "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+   "dolna część bocznej powierzchni strzałki",
+   "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+   "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień strzałkowy krótki?",
+  "opts": [
+   "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+   "podstawa paliczka dalszego palucha",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+   "guzowatość V kości śródstopia"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień płaszczkowaty?",
+  "opts": [
+   "głowa i górna część bocznej powierzchni strzałki",
+   "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+   "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli",
+   "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień płaszczkowaty?",
+  "opts": [
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "guz piętowy przez ścięgno piętowe (Achillesa)",
+   "podstawy paliczków dalszych palców II–V stopy",
+   "guzowatość V kości śródstopia"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik długi palców?",
+  "opts": [
+   "dolne dwie trzecie tylnej powierzchni strzałki i błona międzykostna goleni",
+   "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+   "tylna powierzchnia piszczeli i strzałki oraz błona międzykostna goleni",
+   "głowa i górna część bocznej powierzchni strzałki"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik długi palców?",
+  "opts": [
+   "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+   "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy",
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+   "guz piętowy przez ścięgno piętowe (Achillesa)"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik grzbietu?",
+  "opts": [
+   "wspólne ścięgno na kości krzyżowej, grzebieniu biodrowym i wyrostkach kolczystych dolnych kręgów",
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "spojenie łonowe i grzebień łonowy"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik grzbietu?",
+  "opts": [
+   "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+   "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)",
+   "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień równoległoboczny większy?",
+  "opts": [
+   "wyrostki kolczyste kręgów Th2–Th5",
+   "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "guzki tylne wyrostków poprzecznych kręgów C1–C4"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień równoległoboczny większy?",
+  "opts": [
+   "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+   "górne brzegi żeber II–V",
+   "XII żebro i wyrostki poprzeczne kręgów L1–L4",
+   "grzebień guzka mniejszego kości ramiennej (dno bruzdy międzyguzkowej)"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień dźwigacz łopatki?",
+  "opts": [
+   "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+   "przyśrodkowa połowa obojczyka, mostek i chrząstki żeber II–VI"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień dźwigacz łopatki?",
+  "opts": [
+   "kresa biała, grzebień łonowy i dolne żebra (zależnie od warstwy)",
+   "kąt górny i górna część brzegu przyśrodkowego łopatki",
+   "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień wielodzielny?",
+  "opts": [
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "żebra V–XII, powięź piersiowo-lędźwiowa, grzebień biodrowy i więzadło pachwinowe (zależnie od warstwy)",
+   "grzebień biodrowy i więzadło biodrowo-lędźwiowe"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień wielodzielny?",
+  "opts": [
+   "kąt górny i górna część brzegu przyśrodkowego łopatki",
+   "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+   "grzebień guzka większego kości ramiennej",
+   "wyrostki kolczyste kręgów położonych 2–4 segmenty wyżej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień czworoboczny lędźwi?",
+  "opts": [
+   "kość krzyżowa, kolec biodrowy tylny górny oraz wyrostki suteczkowate, poprzeczne i stawowe kręgów",
+   "wyrostki kolczyste dolnych kręgów piersiowych i lędźwiowych, powięź piersiowo-lędźwiowa oraz grzebień biodrowy",
+   "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+   "grzebień biodrowy i więzadło biodrowo-lędźwiowe"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień czworoboczny lędźwi?",
+  "opts": [
+   "górne brzegi żeber II–V",
+   "XII żebro i wyrostki poprzeczne kręgów L1–L4",
+   "wyrostek mieczykowaty mostka i chrząstki żeber V–VII",
+   "żebra, wyrostki poprzeczne i kolczyste kręgów oraz kość skroniowa (zależnie od pasma)"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zębaty tylny górny?",
+  "opts": [
+   "więzadło karkowe i wyrostki kolczyste kręgów C7–Th3",
+   "kresa karkowa górna, guzowatość potyliczna zewnętrzna, więzadło karkowe i wyrostki kolczyste C7–Th12",
+   "guzki tylne wyrostków poprzecznych kręgów C1–C4",
+   "grzebień biodrowy i więzadło biodrowo-lędźwiowe"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zębaty tylny górny?",
+  "opts": [
+   "brzeg przyśrodkowy łopatki poniżej grzebienia łopatki",
+   "boczna część obojczyka, wyrostek barkowy i grzebień łopatki",
+   "górne brzegi żeber II–V",
+   "XII żebro i wyrostki poprzeczne kręgów L1–L4"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień pośladkowy średni?",
+  "opts": [
+   "guz kulszowy",
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień pośladkowy średni?",
+  "opts": [
+   "krętarz mniejszy kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "boczna powierzchnia krętarza większego kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień pośladkowy mały?",
+  "opts": [
+   "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy",
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+   "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień pośladkowy mały?",
+  "opts": [
+   "przednia powierzchnia krętarza większego kości udowej",
+   "kresa grzebieniowa i górna część kresy chropawej kości udowej",
+   "kresa grzebieniowa kości udowej",
+   "kresa chropawa kości udowej i guzek przywodziciela"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień biodrowo-lędźwiowy?",
+  "opts": [
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną",
+   "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+   "trzon i gałąź dolna kości łonowej",
+   "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień biodrowo-lędźwiowy?",
+  "opts": [
+   "górny brzeg krętarza większego kości udowej",
+   "kresa grzebieniowa kości udowej",
+   "głowa kości strzałkowej",
+   "krętarz mniejszy kości udowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień gruszkowaty?",
+  "opts": [
+   "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy",
+   "powierzchnia miedniczna kości krzyżowej",
+   "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy",
+   "guz kulszowy"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień gruszkowaty?",
+  "opts": [
+   "boczna powierzchnia krętarza większego kości udowej",
+   "górny brzeg krętarza większego kości udowej",
+   "przyśrodkowa powierzchnia krętarza większego kości udowej",
+   "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zasłaniacz wewnętrzny?",
+  "opts": [
+   "przednia i boczna powierzchnia trzonu kości udowej",
+   "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+   "krętarz większy i warga boczna kresy chropawej kości udowej",
+   "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zasłaniacz wewnętrzny?",
+  "opts": [
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "przyśrodkowa powierzchnia krętarza większego kości udowej",
+   "kresa chropawa kości udowej i guzek przywodziciela",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień naprężacz powięzi szerokiej?",
+  "opts": [
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+   "guz kulszowy"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień naprężacz powięzi szerokiej?",
+  "opts": [
+   "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)",
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień ramienno-promieniowy?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+   "nadkłykieć boczny kości ramiennej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień ramienno-promieniowy?",
+  "opts": [
+   "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+   "grzbietowa powierzchnia podstawy II kości śródręcza",
+   "rozcięgna grzbietowe palców II–V ręki",
+   "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień nawrotny obły?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień nawrotny obły?",
+  "opts": [
+   "boczna powierzchnia środkowej części kości promieniowej",
+   "podstawa II kości śródręcza (czasem także III)",
+   "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+   "rozcięgno grzbietowe palca II ręki"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień nawrotny czworoboczny?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej",
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+   "nadkłykieć przyśrodkowy kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień nawrotny czworoboczny?",
+  "opts": [
+   "podstawa paliczka dalszego kciuka",
+   "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+   "rozcięgno grzbietowe palca II ręki",
+   "boczne brzegi paliczków środkowych palców II–V"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień odwracacz?",
+  "opts": [
+   "guzek podpanewkowy łopatki i tylna powierzchnia kości ramiennej",
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej",
+   "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień odwracacz?",
+  "opts": [
+   "podstawa I kości śródręcza",
+   "grzbietowa powierzchnia podstawy III kości śródręcza",
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "boczna, przednia i tylna powierzchnia bliższej jednej trzeciej kości promieniowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień dłoniowy długi?",
+  "opts": [
+   "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej",
+   "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+   "nadkłykieć przyśrodkowy kości ramiennej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień dłoniowy długi?",
+  "opts": [
+   "troczek zginaczy i rozcięgno dłoniowe",
+   "grzbietowa powierzchnia podstawy V kości śródręcza",
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia",
+   "podstawy paliczków dalszych palców II–V ręki"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz głęboki palców?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej, więzadła poboczne i grzebień mięśnia odwracacza kości łokciowej",
+   "nadkłykieć boczny kości ramiennej",
+   "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia",
+   "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz głęboki palców?",
+  "opts": [
+   "podstawa paliczka dalszego kciuka",
+   "podstawy paliczków dalszych palców II–V ręki",
+   "troczek zginaczy i rozcięgno dłoniowe",
+   "boczna powierzchnia środkowej części kości promieniowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik palców?",
+  "opts": [
+   "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+   "nadkłykieć boczny kości ramiennej",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "przednia i przyśrodkowa powierzchnia kości łokciowej oraz błona międzykostna przedramienia"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik palców?",
+  "opts": [
+   "rozcięgna grzbietowe palców II–V ręki",
+   "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+   "boczna powierzchnia środkowej części kości promieniowej",
+   "grzbietowa powierzchnia podstawy V kości śródręcza"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik palca małego?",
+  "opts": [
+   "nadkłykieć przyśrodkowy kości ramiennej i wyrostek dziobiasty kości łokciowej",
+   "nadkłykieć boczny kości ramiennej",
+   "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia",
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik palca małego?",
+  "opts": [
+   "rozcięgno grzbietowe palca V ręki",
+   "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+   "podstawa paliczka dalszego kciuka",
+   "guzowatość kości promieniowej i rozcięgno mięśnia dwugłowego ramienia"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik wskaziciela?",
+  "opts": [
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+   "tylna powierzchnia dalszej części kości łokciowej i błona międzykostna przedramienia",
+   "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej",
+   "nadkłykieć boczny kości ramiennej i tylna krawędź kości łokciowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik wskaziciela?",
+  "opts": [
+   "rozcięgno grzbietowe palca II ręki",
+   "podstawy paliczków dalszych palców II–V ręki",
+   "troczek zginaczy i rozcięgno dłoniowe",
+   "wyrostek łokciowy kości łokciowej"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik promieniowy krótki nadgarstka?",
+  "opts": [
+   "nadkłykieć przyśrodkowy kości ramiennej przez wspólne ścięgno zginaczy",
+   "nadkłykieć boczny kości ramiennej",
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+   "nadkłykieć przyśrodkowy kości ramiennej, wyrostek dziobiasty kości łokciowej i przednia powierzchnia kości promieniowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik promieniowy krótki nadgarstka?",
+  "opts": [
+   "grzbietowa powierzchnia podstawy II kości śródręcza",
+   "grzbietowa powierzchnia podstawy III kości śródręcza",
+   "podstawa II kości śródręcza (czasem także III)",
+   "troczek zginaczy i rozcięgno dłoniowe"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień odwodziciel długi kciuka?",
+  "opts": [
+   "tylna powierzchnia kości promieniowej i łokciowej oraz błona międzykostna przedramienia",
+   "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia",
+   "nadkłykieć boczny kości ramiennej",
+   "nadkłykieć przyśrodkowy kości ramiennej oraz wyrostek łokciowy i tylna krawędź kości łokciowej"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień odwodziciel długi kciuka?",
+  "opts": [
+   "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+   "boczna powierzchnia dalszego końca kości promieniowej przy wyrostku rylcowatym",
+   "podstawa I kości śródręcza",
+   "grzbietowa powierzchnia podstawy III kości śródręcza"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik krótki kciuka?",
+  "opts": [
+   "nadkłykieć boczny kości ramiennej",
+   "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia",
+   "górne dwie trzecie grzebienia nadkłykciowego bocznego kości ramiennej",
+   "tylna powierzchnia kości promieniowej i błona międzykostna przedramienia"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik krótki kciuka?",
+  "opts": [
+   "przednia powierzchnia dalszej jednej czwartej kości promieniowej",
+   "podstawa paliczka dalszego kciuka",
+   "grzbietowa powierzchnia podstawy III kości śródręcza",
+   "podstawa paliczka bliższego kciuka"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik długi kciuka?",
+  "opts": [
+   "przednia powierzchnia kości promieniowej i błona międzykostna przedramienia",
+   "boczna jedna trzecia obojczyka, wyrostek barkowy i grzebień łopatki",
+   "przednia powierzchnia dalszej jednej czwartej kości łokciowej",
+   "tylna powierzchnia kości łokciowej i błona międzykostna przedramienia"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik długi kciuka?",
+  "opts": [
+   "podstawy paliczków dalszych palców II–V ręki",
+   "podstawa II kości śródręcza (czasem także III)",
+   "kość grochowata, haczyk kości haczykowatej i podstawa V kości śródręcza",
+   "podstawa paliczka dalszego kciuka"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prosty uda?",
+  "opts": [
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+   "grzebień kości łonowej",
+   "powierzchnia miedniczna kości krzyżowej",
+   "krętarz większy i warga boczna kresy chropawej kości udowej"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prosty uda?",
+  "opts": [
+   "przednia powierzchnia krętarza większego kości udowej",
+   "kresa chropawa kości udowej i guzek przywodziciela",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "górny brzeg krętarza większego kości udowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień obszerny boczny?",
+  "opts": [
+   "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej",
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "trzon i gałąź dolna kości łonowej",
+   "krętarz większy i warga boczna kresy chropawej kości udowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień obszerny boczny?",
+  "opts": [
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "przyśrodkowa powierzchnia krętarza większego kości udowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień obszerny przyśrodkowy?",
+  "opts": [
+   "guz kulszowy",
+   "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+   "kresa międzykrętarzowa i warga przyśrodkowa kresy chropawej kości udowej",
+   "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień obszerny przyśrodkowy?",
+  "opts": [
+   "krętarz mniejszy kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "głowa kości strzałkowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień obszerny pośredni?",
+  "opts": [
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+   "kolec biodrowy przedni górny",
+   "przednia i boczna powierzchnia trzonu kości udowej",
+   "trzon i gałąź dolna kości łonowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień obszerny pośredni?",
+  "opts": [
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "przednia powierzchnia krętarza większego kości udowej",
+   "górny brzeg krętarza większego kości udowej"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień krawiecki?",
+  "opts": [
+   "kolec biodrowy przedni górny",
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień krawiecki?",
+  "opts": [
+   "boczna powierzchnia krętarza większego kości udowej",
+   "przyśrodkowa powierzchnia krętarza większego kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "kresa grzebieniowa kości udowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień smukły?",
+  "opts": [
+   "trzon i gałąź dolna kości łonowej",
+   "kolec biodrowy przedni dolny i brzeg górny panewki stawu biodrowego",
+   "grzebień kości łonowej",
+   "kolec biodrowy przedni górny"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień smukły?",
+  "opts": [
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "pasmo biodrowo-piszczelowe (pośrednio kłykieć boczny piszczeli)",
+   "kresa chropawa kości udowej i guzek przywodziciela"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień przywodziciel długi?",
+  "opts": [
+   "powierzchnia miedniczna kości krzyżowej",
+   "przednia i boczna powierzchnia trzonu kości udowej",
+   "trzon kości łonowej poniżej guzka łonowego",
+   "krętarz większy i warga boczna kresy chropawej kości udowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień przywodziciel długi?",
+  "opts": [
+   "kresa grzebieniowa kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień przywodziciel krótki?",
+  "opts": [
+   "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+   "trzon i gałąź dolna kości łonowej",
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień przywodziciel krótki?",
+  "opts": [
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "kresa grzebieniowa i górna część kresy chropawej kości udowej",
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień przywodziciel wielki?",
+  "opts": [
+   "kolec biodrowy przedni dolny i okolica panewki (głowa prosta) oraz trzon kości udowej (głowy obszerne)",
+   "guz kulszowy (głowa długa) i warga boczna kresy chropawej kości udowej (głowa krótka)",
+   "trzon kości łonowej poniżej guzka łonowego",
+   "gałąź dolna kości łonowej, gałąź kości kulszowej i guz kulszowy"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień przywodziciel wielki?",
+  "opts": [
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "przyśrodkowa powierzchnia krętarza większego kości udowej",
+   "kresa chropawa kości udowej i guzek przywodziciela"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień grzebieniowy?",
+  "opts": [
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i tylną",
+   "grzebień kości łonowej",
+   "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+   "trzon kości łonowej poniżej guzka łonowego"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień grzebieniowy?",
+  "opts": [
+   "środkowa jedna trzecia wargi przyśrodkowej kresy chropawej kości udowej",
+   "rzepka i guzowatość piszczeli przez więzadło rzepki",
+   "kresa grzebieniowa kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień półścięgnisty?",
+  "opts": [
+   "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+   "guz kulszowy",
+   "kolec biodrowy przedni górny i przednia część grzebienia biodrowego",
+   "wewnętrzna powierzchnia błony zasłonowej i otaczających ją kości miednicy"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień półścięgnisty?",
+  "opts": [
+   "górny brzeg krętarza większego kości udowej",
+   "krętarz mniejszy kości udowej",
+   "pasmo biodrowo-piszczelowe i guzowatość pośladkowa kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień półbłoniasty?",
+  "opts": [
+   "tylna powierzchnia kości biodrowej, kość krzyżowa i guziczna oraz więzadło krzyżowo-guzowe",
+   "doły biodrowe oraz trzony i wyrostki poprzeczne kręgów lędźwiowych",
+   "guz kulszowy",
+   "powierzchnia pośladkowa kości biodrowej między kresami pośladkowymi przednią i dolną"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień półbłoniasty?",
+  "opts": [
+   "górny brzeg krętarza większego kości udowej",
+   "przyśrodkowa powierzchnia bliższej części piszczeli (gęsia stopka)",
+   "tylna powierzchnia kłykcia przyśrodkowego piszczeli",
+   "kresa grzebieniowa i górna część kresy chropawej kości udowej"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień podeszwowy?",
+  "opts": [
+   "dolna część bocznej powierzchni strzałki",
+   "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+   "głowa i górna część bocznej powierzchni strzałki",
+   "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep końcowy – mięsień podeszwowy?",
+  "opts": [
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "guzowatość V kości śródstopia",
+   "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz długi palców?",
+  "opts": [
+   "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli",
+   "dolna część bocznej powierzchni strzałki",
+   "powierzchnie podkolanowe kości udowej powyżej kłykci przyśrodkowego i bocznego",
+   "tylna powierzchnia piszczeli poniżej kresy mięśnia płaszczkowatego"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz długi palców?",
+  "opts": [
+   "guz piętowy przez ścięgno piętowe (Achillesa)",
+   "podstawy paliczków dalszych palców II–V stopy",
+   "podstawa paliczka dalszego palucha",
+   "ścięgna prostownika długiego palców II–IV stopy"
+  ],
+  "ans": 1
+ },
+ {
+  "q": "Przyczep początkowy – mięsień zginacz długi palucha?",
+  "opts": [
+   "dolna część bocznej powierzchni strzałki",
+   "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+   "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni",
+   "dolne dwie trzecie tylnej powierzchni strzałki i błona międzykostna goleni"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep końcowy – mięsień zginacz długi palucha?",
+  "opts": [
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+   "rozcięgna grzbietowe i paliczki środkowe oraz dalsze palców II–V stopy",
+   "guz piętowy przez ścięgno piętowe (Achillesa)",
+   "podstawa paliczka dalszego palucha"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik długi palucha?",
+  "opts": [
+   "środkowa część przedniej powierzchni strzałki i błona międzykostna goleni",
+   "głowa i tylna powierzchnia strzałki oraz kresa mięśnia płaszczkowatego piszczeli",
+   "górno-boczna powierzchnia kości piętowej",
+   "kłykieć boczny i boczna powierzchnia piszczeli oraz błona międzykostna goleni"
+  ],
+  "ans": 0
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik długi palucha?",
+  "opts": [
+   "tylna powierzchnia kości piętowej, zwykle przy ścięgnie piętowym",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+   "podstawa paliczka dalszego palucha"
+  ],
+  "ans": 3
+ },
+ {
+  "q": "Przyczep początkowy – mięsień prostownik krótki palców?",
+  "opts": [
+   "kłykieć boczny piszczeli, przednia powierzchnia strzałki i błona międzykostna goleni",
+   "kresa nadkłykciowa boczna kości udowej i więzadło podkolanowe skośne",
+   "górno-boczna powierzchnia kości piętowej",
+   "dolne dwie trzecie tylnej powierzchni strzałki i błona międzykostna goleni"
+  ],
+  "ans": 2
+ },
+ {
+  "q": "Przyczep końcowy – mięsień prostownik krótki palców?",
+  "opts": [
+   "guzowatość kości łódkowatej i sąsiednie kości stępu oraz podstawy kości śródstopia",
+   "ścięgna prostownika długiego palców II–IV stopy",
+   "podeszwowa powierzchnia kości klinowatej przyśrodkowej i podstawy I kości śródstopia",
+   "guz piętowy przez ścięgno piętowe (Achillesa)"
+  ],
+  "ans": 1
+ }
+];
+
 const L = ['A', 'B', 'C', 'D'];
-const KEY = 'ms01_v2';
+const DECKS = {
+  egz: { name: 'Egz', q: questionsEgz, key: 'ms01_v2' },
+  przyczepy: { name: 'Przyczepy', q: questionsPrz, key: 'ms01_przyczepy_v2' }
+};
+let deckId = 'egz', questions = questionsEgz, KEY = 'ms01_v2';
 const $ = id => document.getElementById(id);
 
 function load() {
@@ -1403,9 +2739,14 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage blocked */ }
 }
 
-let db = load() || { session: null, history: [], stats: {} };
-if (!db.history) db.history = [];
-if (!db.stats) db.stats = {};
+let db;
+function loadDb() {
+  const d = load() || { session: null, history: [], stats: {} };
+  if (!d.history) d.history = [];
+  if (!d.stats) d.stats = {};
+  return d;
+}
+db = loadDb();
 
 // migrate state from the old local file version (ms01_exam_state_v1)
 try {
@@ -1417,6 +2758,23 @@ try {
     save();
   }
 } catch (e) {}
+
+function setDeck(id) {
+  if (!DECKS[id]) id = 'egz';
+  deckId = id; questions = DECKS[id].q; KEY = DECKS[id].key;
+  try { localStorage.setItem('ms01_tab', id); } catch (e) { /* storage blocked */ }
+  db = loadDb();
+  if (!db.session) db.session = newSession('all');
+  if (db.session.pos >= db.session.order.length) db.session.pos = 0;
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.deck === id;
+    t.setAttribute('aria-selected', String(on));
+    t.classList.toggle('on', on);
+  });
+  setDrawer(false);
+  renderQuiz();
+  window.scrollTo({ top: 0 });
+}
 
 // stats[q] = { seen, wrong, last } — last: 1 correct, 0 wrong
 function newSession(mode, order) {
@@ -1614,8 +2972,10 @@ document.querySelector('.qcard').addEventListener('touchend', e => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(db.session.pos + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
-// always open on the last question of the current session
-if (!db.session) db.session = newSession('all');
-if (db.session.pos >= db.session.order.length) db.session.pos = 0;
-renderQuiz();
+document.querySelectorAll('.tab').forEach(t => { t.onclick = () => { if (t.dataset.deck !== deckId) setDeck(t.dataset.deck); }; });
+
+// open the last used tab, on the last question of its current session
+let startDeck = 'egz';
+try { startDeck = localStorage.getItem('ms01_tab') || 'egz'; } catch (e) {}
+setDeck(startDeck);
 </script>
