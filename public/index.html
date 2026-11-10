@@ -1,0 +1,1620 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Egzamin MS.01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column; start screen with resume + history, quiz view with sticky bottom nav for thumbs */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --surface-2: #e8ece6;
+  --line: #d3d9d0;
+  --fg: #1d2620;
+  --muted: #5f6b62;
+  --accent: #2f6f5e;
+  --accent-fg: #ffffff;
+  --ok: #1f7a43;
+  --ok-bg: #dcf1e2;
+  --bad: #b3322b;
+  --bad-bg: #f8dfdc;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121714; --surface: #1b221d; --surface-2: #232c26; --line: #334037;
+    --fg: #e7ece8; --muted: #9aa79e; --accent: #6cc3a8; --accent-fg: #0d1a15;
+    --ok: #6fd08f; --ok-bg: #173523; --bad: #f08a80; --bad-bg: #3d1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121714; --surface: #1b221d; --surface-2: #232c26; --line: #334037;
+  --fg: #e7ece8; --muted: #9aa79e; --accent: #6cc3a8; --accent-fg: #0d1a15;
+  --ok: #6fd08f; --ok-bg: #173523; --bad: #f08a80; --bad-bg: #3d1c1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 120px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.9rem; line-height: 1.15; }
+h2 { font-size: 1.2rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+  padding: 12px 16px; min-height: 48px; font-weight: 600; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: .9rem; }
+
+/* start screen */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.resume { display: flex; flex-direction: column; gap: 6px; }
+.bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions .btn.primary { grid-column: 1 / -1; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { display: flex; flex-direction: column; }
+.stat b { font-family: var(--font-mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .8rem; color: var(--muted); }
+.hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hist li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.hist li:first-child { border-top: 0; }
+.hist .pct { font-family: var(--font-mono); font-weight: 500; align-self: center; grid-row: span 2; }
+.hist small { color: var(--muted); }
+.confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--bad-bg); border-radius: 10px; padding: 10px 12px; }
+
+/* quiz */
+#quiz-view { padding-block: 10px 40px; gap: 12px; }
+.top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top .score { font-family: var(--font-mono); font-size: .9rem; margin-left: auto; white-space: nowrap; }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
+.qtext { font-family: var(--font-display); font-size: clamp(1.4rem, 5.4vw, 1.75rem); font-weight: 600; line-height: 1.3; text-wrap: pretty; }
+.opt { font-size: 1.08rem; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: 6px; text-align: left;
+  background: var(--surface-2); border: 2px solid transparent; border-radius: 10px;
+  padding: 12px 14px; min-height: 52px; cursor: pointer; line-height: 1.4;
+}
+.opt b { color: var(--accent); }
+@media (hover: hover) { .opt:not(:disabled):hover { border-color: var(--accent); } }
+.opt:disabled { cursor: default; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+.opt.ok b { color: var(--ok); }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+.opt.bad b { color: var(--bad); }
+.fb { border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+.fb.ok { color: var(--ok); background: var(--ok-bg); }
+.fb.bad { color: var(--bad); background: var(--bad-bg); }
+.jump { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.jump input { width: 84px; min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 4px 8px; font: inherit; font-family: var(--font-mono); text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.grid button { min-height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); font-size: .8rem; cursor: pointer; padding: 0; }
+.grid button.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.grid button.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.grid button.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+
+.burger { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--fg); }
+.navrow { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; }
+.scrim { position: fixed; inset: 0; z-index: 8; background: rgba(0,0,0,.45); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 9;
+  width: min(360px, 88vw); background: var(--surface); border-left: 1px solid var(--line);
+  box-shadow: -8px 0 24px rgba(0,0,0,.18);
+  display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: 16px;
+}
+.drawer[hidden], .scrim[hidden] { display: none; }
+.dhead { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sheet { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px 0; overscroll-behavior: contain; }
+.blk { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.blk:last-of-type { border-bottom: 0; }
+.empty { padding: 8px 0; }
+@media (max-width: 700px) {
+  .wrap { max-width: none; padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); }
+  .qcard { border-radius: 12px; }
+  body { font-size: 24px; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.7rem; }
+  .eyebrow { font-size: 1rem; }
+  .qtext { font-size: 2.1rem; line-height: 1.3; }
+  .opt { font-size: 1.5rem; grid-template-columns: 44px 1fr; padding: 18px 18px; min-height: 84px; border-radius: 16px; }
+  .btn { min-height: 76px; font-size: 1.4rem; padding: 14px 22px; border-radius: 16px; }
+  .btn.small { min-height: 68px; font-size: 1.25rem; padding: 10px 20px; }
+  .burger { width: 76px; height: 76px; font-size: 2.6rem; border-radius: 16px; }
+  .top .score { font-size: 1.3rem; }
+  .bar { height: 14px; }
+  .fb { font-size: 1.4rem; padding: 16px; }
+  .qcard { padding: 24px 20px; gap: 22px; }
+  .jump input { width: 130px; min-height: 68px; font-size: 1.4rem; }
+  .jump label, #jump-err { font-size: 1.25rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 10px; }
+  .grid button { min-height: 68px; font-size: 1.3rem; }
+  details summary { font-size: 1.4rem; padding: 10px 0; }
+  .drawer { width: min(640px, 94vw); }
+  .stat b { font-size: 2rem; }
+  .stat span, .hist small { font-size: 1.1rem; }
+  .confirm { font-size: 1.3rem; gap: 12px; padding: 16px; }
+  .navrow { gap: 14px; }
+}
+@media (max-width: 700px) {
+  html, body { height: 100%; overflow: hidden; }
+  #quiz-view { height: 100dvh; padding-block: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-bottom, 0px)); gap: 8px; overflow: hidden; }
+  .top { flex-wrap: nowrap; gap: 6px; }
+  .top .btn.small, .burger { min-height: 52px; height: 52px; padding: 4px 12px; font-size: 1.05rem; }
+  .burger { width: 56px; font-size: 1.9rem; }
+  .top .score { font-size: 1.05rem; }
+  .bar { height: 8px; flex: none; }
+  .qcard { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; gap: 10px; justify-content: space-between; }
+  .eyebrow { font-size: .85rem; }
+  .qtext { font-size: clamp(1.15rem, 3.4vh, 1.8rem); line-height: 1.25; flex: none; }
+  .opts { gap: 8px; flex: 1 1 auto; justify-content: space-evenly; }
+  .opt { font-size: clamp(1rem, 2.7vh, 1.4rem); line-height: 1.25; padding: 8px 12px; min-height: 0; grid-template-columns: 34px 1fr; }
+  .fb { font-size: clamp(.95rem, 2.4vh, 1.3rem); padding: 8px 12px; }
+  .navrow { flex: none; gap: 8px; }
+  .navrow .btn { min-height: 60px; font-size: 1.1rem; padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { .opt, .btn { transition: background .15s, border-color .15s; } }
+</style>
+
+<main class="wrap" id="quiz-view">
+  <div class="top">
+    <button class="btn small" id="q-new" type="button">Nowa sesja</button>
+    <button class="btn small" id="q-wrong" type="button">Błędne</button>
+    <span class="score" id="score"></span>
+    <button class="burger" id="toggle" type="button" aria-label="Sesja, postęp i historia" aria-expanded="false" aria-controls="drawer">☰</button>
+  </div>
+  <div class="confirm" id="q-confirm" hidden>
+    <span>Zapisać sesję w historii i zacząć od nowa?</span>
+    <button class="btn small primary" id="q-yes" type="button">Tak</button>
+    <button class="btn small" id="q-no" type="button">Anuluj</button>
+  </div>
+  <div class="bar"><i id="qbar" style="width:0"></i></div>
+  <article class="qcard" aria-live="polite">
+    <div class="eyebrow" id="qlabel"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <div class="navrow">
+    <button class="btn" id="btn-prev" type="button" aria-label="Poprzednie">←</button>
+    <button class="btn" id="btn-skip" type="button">Następne</button>
+    <button class="btn primary" id="btn-next-unans" type="button">Następne bez odp.</button>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Sesja, postęp i historia" hidden>
+  <div class="dhead">
+    <b>Menu</b>
+    <button class="btn small" id="drawer-close" type="button" aria-label="Zamknij">✕</button>
+  </div>
+  <div class="sheet" id="sheet">
+    <section class="blk">
+  <div class="jump">
+      <label for="jump-input" class="muted">Idź do pytania</label>
+      <input type="number" id="jump-input" inputmode="numeric" min="1">
+      <button class="btn small" id="btn-jump" type="button">OK</button>
+      <span class="muted" id="jump-err" style="font-size:.9rem"></span>
+    </div>
+    <details id="map">
+      <summary>Mapa pytań</summary>
+      <div class="grid" id="grid"></div>
+    </details>
+    </section>
+    <section class="blk" aria-labelledby="h-resume">
+      <h2 id="h-resume">Twoja sesja</h2>
+      <div class="resume" id="resume-box"></div>
+    </section>
+    <section class="blk" aria-labelledby="h-stats">
+      <h2 id="h-stats">Postęp w bazie pytań</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="blk" aria-labelledby="h-hist">
+      <h2 id="h-hist">Historia sesji</h2>
+      <ul class="hist" id="hist"></ul>
+      <button class="btn small" id="btn-clear" type="button" hidden>Wyczyść historię</button>
+      <div class="confirm" id="confirm-clear" hidden>
+        <span>Usunąć całą historię i statystyki?</span>
+        <button class="btn small primary" id="clear-yes" type="button">Usuń</button>
+        <button class="btn small" id="clear-no" type="button">Anuluj</button>
+      </div>
+    </section>
+    <p class="muted" style="font-size:.8rem;margin:0">Postęp zapisuje się w tej przeglądarce na tym urządzeniu.</p>
+  </div>
+</aside>
+
+<script>
+const questions = [
+  {
+    q: "Czym w swojej budowie różni się kręg szczytowy od innych kręgów szyjnych?",
+    opts: ["Brakiem typowego trzonu.", "Występowaniem otworów w wyrostkach poprzecznych.", "Brakiem powierzchni stawowych do połączenia z kręgiem obrotowym.", "Występowaniem struktury zwanej zębem do połączenia z kręgiem obrotowym."],
+    ans: 0
+  },
+  {
+    q: "Nerw okoruchowy to nerw:",
+    opts: ["tylko ruchowy, który unerwia czuciowo i ruchowo mięśnie okolicy oka i czoła.", "mieszany, który unerwia ruchowo i autonomicznie większość mięśni oka.", "tylko czuciowy, który doprowadza do mózgu bodźce wzrokowe.", "mieszany, który unerwia czuciowo i ruchowo okolicę twarzy."],
+    ans: 1
+  },
+  {
+    q: "Mięśnie pochyłe szyi są rozpięte pomiędzy:",
+    opts: ["skórą okolicy obojczyka a skórą okolicy żuchwy.", "wyrostkami poprzecznymi kręgów szyjnych a I i II żebrem.", "rękojeścią mostka i obojczykiem a wyrostkiem sutkowatym.", "powierzchnią przednią trzonów kręgów szyjnych a kością potyliczną."],
+    ans: 1
+  },
+  {
+    q: "Do mięśni wydechowych należy mięsień:",
+    opts: ["zębaty przedni.", "piersiowy mniejszy.", "czworoboczny grzbietu.", "poprzeczny klatki piersiowej."],
+    ans: 3
+  },
+  {
+    q: "Ogólnym wskazaniem do wykonania masażu segmentarnego jest:",
+    opts: ["choroba nowotworowa.", "ostre bakteryjne zapalenie tkanek.", "krwawienie z przewodu pokarmowego.", "przewlekła gośćcowa choroba kręgosłupa."],
+    ans: 3
+  },
+  {
+    q: "Przeciwwskazaniem do wykonania masażu klasycznego powłok brzusznych jest:",
+    opts: ["ostra kamica nerkowa.", "zaparcie typu spastycznego.", "przewlekłe zapalenie przydatków.", "podwyższone napięcie spoczynkowe mięśni."],
+    ans: 0
+  },
+  {
+    q: "Masaż klasyczny w obrębie uda jest przeciwwskazany w leczeniu złamania kości udowej w przypadku:",
+    opts: ["zaburzeń odżywczych skóry, po zdjęciu unieruchomienia.", "osłabienia siły mięśniowej w okresie unieruchomienia.", "zaburzenia kostnienia w okresie unieruchomienia.", "niepełnego zrostu, po zdjęciu unieruchomienia."],
+    ans: 3
+  },
+  {
+    q: "Jak wykonuje się masaż Shantala?",
+    opts: ["Opracowując kolejno klatkę piersiową, kończyny górne, brzuch, kończyny dolne, grzbiet i twarz.", "Rozpoczynając od masażu brzucha w kierunku od łuków żebrowych do spojenia łonowego.", "W szybkim, zmiennym rytmie bez odrywania dłoni od ciała pacjenta.", "Powtarzając każdy ruch masażu tylko jednokrotnie."],
+    ans: 0
+  },
+  {
+    q: "Technika rozcierania stosowana w masażu klasycznym ma za zadanie:",
+    opts: ["usunąć złuszczony naskórek.", "zwiększyć kurczliwość mięśni.", "zwiększyć ruchomość struktur tkanki łącznej.", "odprowadzić z tkanek produkty przemiany materii i złogi pozapalne."],
+    ans: 2
+  },
+  {
+    q: "W którym przypadku wskazane jest zastosowanie masażu klasycznego u pacjenta ze stwardnieniem rozsianym?",
+    opts: ["W ostrym stadium choroby, celem zmniejszenia objawów zapalnych.", "W stadium remisji, celem usprawnienia krążenia krwi i odżywienia tkanek.", "Przy nasilonej spastyce mięśniowej, celem relaksacji mięśni podczas rzutu choroby.", "Przy wygórowanej reakcji na bodźce mechaniczne, celem normalizacji pracy układu nerwowego."],
+    ans: 1
+  },
+  {
+    q: "Pacjentkę, która skarży się na duszność, masażysta powinien ułożyć do opracowania twarzy i szyi w pozycji leżenia:",
+    opts: ["na boku, z klinem pomiędzy kolanami.", "tyłem, z wałkiem pod stawami skokowymi.", "tyłem, z wałkiem pod stawami kolanowymi i z podniesionym zagłówkiem.", "na boku, z kończynami dolnymi wyprostowanymi w stawach biodrowych i kolanowych."],
+    ans: 2
+  },
+  {
+    q: "Na wyrostku kruczym łopatki lokalizuje się palpacyjnie przyczepy mięśni:",
+    opts: ["kruczo-ramiennego i dwugłowego ramienia.", "podgrzebieniowego i nadgrzebieniowego.", "naramiennego i trójgłowego ramienia.", "ramiennego i łokciowego."],
+    ans: 0
+  },
+  {
+    q: "Techniki oceny zmian odruchowych na potrzeby masażu leczniczego, zwanej kresą Dicke, nie wykonuje się za pomocą:",
+    opts: ["opuszek palców 2-5 jednej ręki, ustawionych pod kątem 60°.", "opuszek palców 2-5 jednej ręki, ustawionych pod kątem 90°.", "stron dłoniowych palców 2-5 jednej ręki, ustawionych równolegle do kręgosłupa.", "stron dłoniowych palców 2-5 jednej ręki, ustawionych prostopadle do kręgosłupa."],
+    ans: 1
+  },
+  {
+    q: "W okresie ostrym rwy kulszowej najlepszą pozycją analgetyczną jest pozycja:",
+    opts: ["leżenia tyłem, kończyny dolne zgięte pod kątem prostym w stawach kolanowych i biodrowych, umieszczone na wysokim klinie lub piłce.", "leżenia na boku zdrowym, kończyny dolne wyprostowane, poduszka umieszczona pod odcinkiem lędźwiowym kręgosłupa.", "leżenia na boku chorym, wysoki klin pod odcinkiem piersiowym.", "leżenia przodem, wysoki klin umieszczony pod klatką piersiową."],
+    ans: 0
+  },
+  {
+    q: "Sztywność mięśni, drżenie spoczynkowe i spowolnienie ruchowe to typowe objawy:",
+    opts: ["stwardnienia rozsianego.", "pląsawicy Huntingtona.", "choroby Alzheimera.", "choroby Parkinsona."],
+    ans: 3
+  },
+  {
+    q: "W czasie rozcierania tkanki łącznej właściwej dochodzi do uwolnienia:",
+    opts: ["insuliny.", "histaminy.", "adrenaliny.", "melatoniny."],
+    ans: 1
+  },
+  {
+    q: "Kolano skoczka to potoczne określenie entezopatii więzadła:",
+    opts: ["właściwego rzepki.", "poprzecznego kolana.", "krzyżowego przedniego.", "pobocznego piszczelowego."],
+    ans: 0
+  },
+  {
+    q: "Na zabieg masażu tensegracyjnego zgłosił się pacjent z dolegliwościami bólowymi w obrębie bocznej powierzchni kości piętowej w miejscu przyczepu troczka górnego mięśni strzałkowych. Taki objaw występuje w układzie mięśnia:",
+    opts: ["zębatego przedniego.", "najszerszego grzbietu.", "piersiowego większego.", "czworobocznego grzbietu."],
+    ans: 1
+  },
+  {
+    q: "Ocena układu mięśnia piersiowego większego w masażu tensegracyjnym obejmuje między innymi ocenę wrażliwości uciskowej:",
+    opts: ["guzka kulszowego.", "kości grochowatej.", "kolca biodrowego przedniego górnego.", "nadkłykcia bocznego kości ramiennej."],
+    ans: 1
+  },
+  {
+    q: "Przed pierwszym masażem aromaterapeutycznym całego ciała należy:",
+    opts: ["przygotować co najmniej trzy rodzaje olejków eterycznych.", "przygotować około 10 ml olejku eterycznego do masażu ciała.", "wykonać próbę uczuleniową na dobrany olejek minimum 12 godzin wcześniej.", "wykonać próbę uczuleniową na dobrany olejek bezpośrednio przed zabiegiem."],
+    ans: 2
+   },
+  {
+    q: "W ruchu zginania uda w stawie biodrowym współpracują ze sobą mięśnie:",
+    opts: ["prosty uda i dwugłowy uda.", "biodrowo-lędźwiowy i prosty uda.", "dwugłowy uda i pośladkowy wielki.", "biodrowo-lędźwiowy i pośladkowy wielki."],
+    ans: 1
+  },
+  {
+    q: "Pasmo biodrowo-piszczelowe jest strukturą łącznotkankową odchodzącą od między innymi mięśni:",
+    opts: ["pośladkowego wielkiego i naprężacza powięzi szerokiej.", "pośladkowego małego i naprężacza powięzi szerokiej.", "pośladkowego małego i pośladkowego średniego.", "pośladkowego wielkiego i pośladkowego małego."],
+    ans: 0
+  },
+  {
+    q: "Który mięsień między innymi ma swój przyczep na tylnej części kości piszczelowej i strzałkowej?",
+    opts: ["Półścięgnisty.", "Płaszczkowaty.", "Brzuchaty łydki.", "Prostownik długi palców."],
+    ans: 1
+  },
+  {
+    q: "Po stronie tylnej, bocznej i przedniej stawu ramienno-promieniowego jest położony mięsień:",
+    opts: ["ramienny.", "odwracacz.", "trójgłowy ramienia.", "nawrotny czworoboczny."],
+    ans: 1
+  },
+  {
+    q: "Strukturą łącznotkankową wzmacniającą staw obojczykowo-barkowy jest więzadło:",
+    opts: ["międzyobojczykowe.", "kruczo-obojczykowe.", "żebrowo-obojczykowe.", "mostkowo-obojczykowe."],
+    ans: 1
+  },
+  {
+    q: "Wskazaniem do wykonywania masażu powłok brzusznych jest:",
+    opts: ["okres menstruacji.", "zaparcie nawykowe.", "ostra kamica wątrobowa.", "choroba wrzodowa żołądka z krwawieniem."],
+    ans: 1
+  },
+  {
+    q: "Przeciwwskazaniem do wykonywania masażu klasycznego mięśni przykręgosłupowych jest:",
+    opts: ["skolioza funkcjonalna bez dolegliwości bólowych.", "zespół bólowy odcinka lędźwiowego kręgosłupa w okresie przewlekłym.", "dyskopatia w odcinku piersiowym kręgosłupa bez objawów korzeniowych.", "zesztywniające zapalenie stawów kręgosłupa w okresie silnego zaostrzenia."],
+    ans: 3
+  },
+  {
+    q: "Wskazaniem do wykonania u pacjenta serii zabiegów masażu klasycznego, obejmującego całą kończynę dolną, jest:",
+    opts: ["stan po zespoleniu złamania kości piszczelowej w okresie gojenia się rany.", "obrzęk stawu skokowego bezpośrednio po urazie.", "porażenie nerwu udowego w okresie adaptacji.", "zaawansowana postać żylaków podudzi."],
+    ans: 2
+  },
+  {
+    q: "W trakcie masażu klasycznego twarz opracowuje się głównie w kierunku węzłów chłonnych:",
+    opts: ["pachowych.", "przyusznych.", "podpotylicznych.", "podobojczykowych."],
+    ans: 1
+  },
+  {
+    q: "Masażysta wykonujący manualny drenaż limfatyczny obszaru prawego podbrzusza ruchy masażu powinien kierować do:",
+    opts: ["lewych węzłów pachowych.", "prawych węzłów pachowych.", "lewych węzłów pachwinowych.", "prawych węzłów pachwinowych."],
+    ans: 3
+  },
+  {
+    q: "Podczas wykonywania masażu segmentarnego miednicy w pozycji siedzącej pacjenta należy zachować kierunek opracowywania od:",
+    opts: ["odcinka lędźwiowo-krzyżowego kręgosłupa do linii pachowej środkowej.", "linii pachowej środkowej do odcinka lędźwiowo-krzyżowego kręgosłupa.", "kości krzyżowej, wzdłuż grzebieni biodrowych i pachwin do spojenia łonowego.", "spojenia łonowego, wzdłuż pachwin i grzebieni biodrowych do kości krzyżowej."],
+    ans: 2
+  },
+  {
+    q: "Siła bodźca w masażu klasycznym powinna być stosowana:",
+    opts: ["poniżej progu odczuwania bólu.", "powyżej progu odczuwania bólu.", "na poziomie minimalnych możliwości wytrzymałościowych pacjenta.", "na poziomie maksymalnych możliwości wytrzymałościowych pacjenta."],
+    ans: 0
+  },
+  {
+    q: "Masaż tensegracyjny wykonany w układzie więzadła krzyżowo-guzowego wpływa na ograniczenie:",
+    opts: ["dolegliwości bólowych mięśni brzucha.", "napięcia spoczynkowego mięśnia naramiennego.", "dolegliwości bólowych mięśnia prostownika grzbietu.", "napięcia spoczynkowego mięśnia piersiowego większego."],
+    ans: 2
+  },
+  {
+    q: "Masaż izometryczny głowy przyśrodkowej mięśnia czworogłowego uda należy wykonać w pozycji leżenia:",
+    opts: ["tyłem z klinem pod stawami skokowymi.", "tyłem z klinem pod stawami kolanowymi.", "przodem z klinem pod stawami skokowymi.", "na boku z klinem pomiędzy kończynami dolnymi."],
+    ans: 1
+  },
+  {
+    q: "Aby wykonać masaż klasyczny stawów skokowych, masażysta powinien ułożyć pacjenta:",
+    opts: ["w siadzie prostym na stole do masażu.", "w leżeniu tyłem, z wałkiem pod stawami skokowymi.", "w leżeniu tyłem, z wałkiem pod stawami kolanowymi.", "w siadzie na stole do masażu z opuszczonymi podudziami."],
+    ans: 2
+  },
+  {
+    q: "Która pozycja pacjenta i sposób stabilizacji pozycji są prawidłowe podczas masażu mięśnia mostkowo-obojczykowo-sutkowego?",
+    opts: ["Leżenie przodem, głowa pacjenta stabilizowana przez masażystę.", "Leżenie przodem, szyja pacjenta stabilizowana przez masażystę.", "Siedząca, głowa pacjenta stabilizowana przez masażystę.", "Siedząca, kark pacjenta stabilizowany przez masażystę."],
+    ans: 2
+  },
+  {
+    q: "W celu osiągnięcia możliwie największego rozluźnienia mięśni górnej części grzbietu pacjenta, w pozycji leżenia przodem, do wykonania zabiegu masażu grzbietu masażysta powinien:",
+    opts: ["podłożyć wałek pod brzuch pacjenta.", "podłożyć płaską poduszkę pod czoło pacjenta.", "umieścić kliny pod stawami barkowymi pacjenta.", "umieścić ręcznik pod kolcami biodrowymi przednimi górnymi."],
+    ans: 2
+  },
+  {
+    q: "Które struktury tworzą wyniosłość międzykłykciową kości piszczelowej?",
+    opts: ["Guzek boczny i przyśrodkowy.", "Nadkłykieć przyśrodkowy i boczny.", "Kostka przyśrodkowa i wcięcie strzałkowe.", "Powierzchnia stawowa dolna i guzowatość piszczeli."],
+    ans: 0
+  },
+  {
+    q: "W obrębie nadkłykcia bocznego kości ramiennej przyczepione są między innymi mięśnie:",
+    opts: ["nawrotny obły, zginacz powierzchowny palców.", "zginacz promieniowy nadgarstka, dłoniowy długi.", "ramienno-promieniowy, zginacz łokciowy nadgarstka.", "odwracacz, prostownik promieniowy nadgarstka długi."],
+    ans: 3
+  },
+  {
+    q: "Na którym elemencie kostnym należy dokonać oceny wrażliwości uciskowej, przeprowadzając ocenę układu mięśnia najszerszego grzbietu, w masażu tensegracyjnym?",
+    opts: ["Kości grochowatej.", "Kości klinowatej przyśrodkowej.", "Kolcu biodrowym przednim górnym.", "Nadkłykciu bocznym kości ramiennej."],
+    ans: 0
+  },
+  {
+    q: "Płaskostopie podłużne charakteryzuje się:",
+    opts: ["koślawością kości piętowej i odwiedzeniem przodostopia.", "szpotawością kości piętowej i odwiedzeniem przodostopia.", "koślawością kości piętowej i przywiedzeniem przodostopia.", "szpotawością kości piętowej i przywiedzeniem przodostopia."],
+    ans: 0
+  },
+  {
+    q: "Które objawy występują u pacjenta po lewostronnym udarze mózgu?",
+    opts: ["Miopatia lub wiotkość jednej z kończyn dolnych.", "Sztywność lub spastyczność obu kończyn dolnych.", "Porażenie lub niedowład kończyn po prawej stronie ciała.", "Sztywność lub niedowład kończyn zawsze po lewej stronie ciała."],
+    ans: 2
+  },
+  {
+    q: "W przebiegu której choroby klatka piersiowa jest ustawiona wdechowo, zwiększona w wymiarze przednio-tylnym, mostek, obojczyki i łopatki są ustawione wysoko?",
+    opts: ["Rozedmy.", "Krzywicy.", "Gruźlicy płuc.", "Zespołu Marfana."],
+    ans: 0
+  },
+  {
+    q: "U pacjenta po amputacji powyżej stawu kolanowego zmniejszenie przykurczów w stawie biodrowym osiąga się przez połączenie masażu klasycznego z ćwiczeniami wzmacniającymi mięśnie:",
+    opts: ["zginacze i odwodziciele uda.", "zginacze i przywodziciele uda.", "prostowniki i odwodziciele uda.", "prostowniki i przywodziciele uda."],
+    ans: 3
+  },
+  {
+    q: "Ćwiczenia czynne w odciążeniu z dawkowanym oporem wykonywane po zabiegu masażu stosuje się u pacjenta z siłą mięśniową w skali Lovetta ocenianą na:",
+    opts: ["więcej niż 0, ale mniej niż 1.", "więcej niż 1, ale mniej niż 2.", "więcej niż 2, ale mniej niż 3.", "więcej niż 3, ale mniej niż 4."],
+    ans: 2
+  },
+  {
+    q: "Ćwiczenia bierne na zakończenie masażu należy wykonać przede wszystkim u pacjenta:",
+    opts: ["z przykurczem stawu ramiennego po zwichnięciu.", "z wiotkością po uszkodzeniu nerwu obwodowego.", "ze sztywnością mięśni w chorobie Parkinsona.", "z bólami kostno-stawowymi w fibromialgii."],
+    ans: 0
+  },
+  {
+    q: "Wskazaniem do oklepywania klatki piersiowej przede wszystkim jest:",
+    opts: ["rozstrzenie oskrzeli z krwawieniem do dróg oddechowych.", "przewlekłe zapalenie oskrzeli.", "osteoporoza w obrębie żeber.", "odma opłucnej."],
+    ans: 1
+  },
+  {
+    q: "W profilaktyce przeciwodleżynowej wskazane jest wykonanie przede wszystkim masażu:",
+    opts: ["klasycznego.", "okostnowego.", "limfatycznego.", "segmentarnego."],
+    ans: 0
+  },
+  {
+    q: "W przypadku pleców okrągłych podczas zabiegu masażu należy łagodzić pobudzenie i znormalizować napięcie przede wszystkim mięśnia:",
+    opts: ["piersiowego większego.", "najszerszego grzbietu.", "równoległobocznego.", "czworobocznego."],
+    ans: 0
+  },
+  {
+    q: "W przypadku zabiegu drenażu limfatycznego, u pacjenta z pourazowym obrzękiem stawu skokowego, przede wszystkim należy rozpocząć masaż od okolicy:",
+    opts: ["uda.", "stopy.", "podudzia.", "pachwiny."],
+    ans: 3
+  },
+  {
+    q: "W celu usunięcia zmian odruchowych powstałych w tkankach na skutek choroby Raynauda, masażysta powinien zastosować masaż:",
+    opts: ["limfatyczny.", "segmentarny.", "centryfugalny.", "tensegracyjny."],
+    ans: 1
+  },
+  {
+    q: "W przypadku sportowca z entezopatią mięśnia podkolanowego należy zastosować:",
+    opts: ["masaż izometryczny mięśnia podkolanowego.", "drenaż limfatyczny z bandażowaniem całej kończyny.", "masaż stawowy z wcieraniem maści przeciwzapalnych.", "masaż okostnowy na nadkłykciu przyśrodkowym kości udowej."],
+    ans: 2
+  },
+  {
+    q: "U pacjenta z zaawansowaną chorobą Buergera, w celu uzyskania poprawy krążenia w kończynach dolnych należy opracować:",
+    opts: ["obie całe kończyny dolne.", "wyłącznie dystalne odcinki obu kończyn dolnych.", "odcinek lędźwiowy grzbietu i obie kończyny dolne.", "wyłącznie grzbiet na wysokości odcinka lędźwiowego kręgosłupa."],
+    ans: 3
+  },
+  {
+    q: "U pacjenta z osteoporozą nie należy wykonywać:",
+    opts: ["pionowych ucisków w okolicy kręgosłupa.", "ugniatania mięśnia czworogłowego uda.", "rozcierania przestrzeni międzyżebrowych.", "oklepywania mięśni pośladkowych grzbietową stroną palców."],
+    ans: 0
+  },
+  {
+    q: "U pacjenta po przebytym zawale mięśnia sercowego, stanowiącym przyczynę skierowania lekarskiego na masaż segmentarny, zabieg masażu należy rozpocząć od opracowania obszaru:",
+    opts: ["kręgosłupa w pozycji siedzącej.", "grzbietu w pozycji leżącej przodem.", "klatki piersiowej w pozycji siedzącej.", "klatki piersiowej w pozycji leżącej tyłem."],
+    ans: 1
+  },
+  {
+    q: "Masując mięsień czworogłowy uda należy między innymi opracować jego przyczep na:",
+    opts: ["guzowatości kości piszczelowej.", "powierzchni wewnętrznej rzepki.", "krętarzu mniejszym kości udowej.", "kłykciu bocznym kości piszczelowej."],
+    ans: 0
+  },
+  {
+    q: "Masując grzbiet nie opracowuje się mięśnia:",
+    opts: ["dźwigacza łopatki.", "prostownika grzbietu.", "najszerszego grzbietu.", "biodrowo-lędźwiowego."],
+    ans: 3
+  },
+  {
+    q: "Masaż tylnej części uda powinien obejmować mięsień:",
+    opts: ["krawiecki.", "półścięgnisty.", "przywodziciel długi.", "zasłaniacz zewnętrzny."],
+    ans: 1
+  },
+  {
+    q: "W ruchu zgięcia grzbietowego (prostowania) stopy bierze udział głównie mięsień:",
+    opts: ["trójgłowy łydki.", "strzałkowy długi.", "piszczelowy tylny.", "piszczelowy przedni."],
+    ans: 3
+  },
+  {
+    q: "Ruch wyprostu w stawie łokciowym jest efektem głównie pracy mięśnia:",
+    opts: ["ramienno-promieniowego.", "dwugłowego ramienia.", "trójgłowego ramienia.", "ramiennego."],
+    ans: 2
+  },
+  {
+    q: "Wspólny przyczep końcowy dla obu głów mięśnia dwugłowego ramienia znajduje się na:",
+    opts: ["wyrostku kruczym łopatki.", "wyrostku barkowym łopatki.", "guzowatości kości łokciowej.", "guzowatości kości promieniowej."],
+    ans: 3
+  },
+  {
+    q: "Mięsień pośladkowy wielki bierze udział w utrzymaniu pionowej postawy ciała oraz:",
+    opts: ["w przywodzeniu i prostowaniu uda.", "w nawracaniu i prostowaniu uda.", "w odwodzeniu i zginaniu uda.", "w odwracaniu i zginaniu uda."],
+    ans: 0
+  },
+  {
+    q: "Za ruch wyprostu w stawie ramiennym odpowiada mięsień:",
+    opts: ["ramienny.", "kruczo-ramienny.", "nadgrzebieniowy.", "najszerszy grzbietu."],
+    ans: 3
+  },
+  {
+    q: "Przyczep końcowy mięśnia zębatego przedniego znajduje się na:",
+    opts: ["wewnętrznej powierzchni 9 żeber.", "guzku większym kości ramiennej.", "brzegu przyśrodkowym łopatki.", "grzebieniu łopatki."],
+    ans: 2
+  },
+  {
+    q: "Funkcją mięśnia biodrowo-lędźwiowego jest:",
+    opts: ["pochylanie tułowia ku tyłowi.", "spłycanie lordozy lędźwiowej.", "zginanie uda w stawie biodrowym.", "rotowanie tułowia w stronę przeciwną."],
+    ans: 2
+  },
+  {
+    q: "Stosując w trakcie zabiegu masażu głębokie rozcierania należy omijać:",
+    opts: ["występujące obszary obrzęku.", "strefy MacKenziego.", "miogelozy.", "zrosty."],
+    ans: 0
+  },
+  {
+    q: "Które schorzenie z grupy chorób narządów wewnętrznych jest przeciwwskazaniem do wykonania u pacjenta masażu segmentarnego?",
+    opts: ["Rozedma płuc.", "Zapalenie trzustki.", "Przewlekły nieżyt żołądka.", "Kamica pęcherzyka żółciowego bez powikłań."],
+    ans: 1
+  },
+  {
+    q: "Wskazaniem do masażu klasycznego grzbietu i klatki piersiowej jest:",
+    opts: ["zapalenie mięśnia sercowego.", "przewlekła obturacyjna choroba płuc.", "neuralgia międzyżebrowa w okresie ostrym.", "zaawansowana miażdżyca naczyń wieńcowych."],
+    ans: 1
+  },
+  {
+    q: "Zabieg masażu segmentarnego kończyny górnej należy zakończyć opracowaniem:",
+    opts: ["ręki.", "łopatki.", "ramienia.", "kręgosłupa."],
+    ans: 1
+  },
+  {
+    q: "W przypadku obrzęku pourazowego lewej stopy, masażysta stosując manualny drenaż limfatyczny na tej kończynie dolnej powinien kolejno opracować:",
+    opts: ["węzły pachwinowe, węzły podkolanowe, stopę, podudzie, udo.", "węzły pachwinowe, staw kolanowy, podudzie, staw skokowy, stopę.", "węzły podkolanowe, staw kolanowy, podudzie, staw skokowy, stopę.", "węzły pachwinowe, udo, staw kolanowy, podudzie, staw skokowy, stopę."],
+    ans: 3
+  },
+  {
+    q: "Pacjenta z prawostronnym rozstrzeniem oskrzeli do wykonania masażu klatki piersiowej należy ułożyć na stole w pozycji leżenia:",
+    opts: ["na prawym boku, ze zgiętymi lekko kończynami dolnymi i poduszką pod głową.", "na lewym boku, ze zgiętymi lekko kończynami dolnymi i poduszką pod głową.", "przodem z wyprostowanymi kończynami dolnymi i poduszką pod głową.", "tyłem, ze zgiętymi kończynami dolnymi i poduszką pod głową."],
+    ans: 1
+  },
+  {
+    q: "Ugniatania w masażu klasycznym w celu relaksacyjnym powinny być wykonywane:",
+    opts: ["szybko i energicznie, podczas pracy wyłącznie na fałdzie skórno-łącznotkankowym.", "bardzo szybko i energicznie, podczas pracy na brzuścach mięśniowych.", "głęboko i wolno, podczas pracy na brzuścach mięśniowych.", "bardzo wolno, przy odkształcaniu skóry i okostnej."],
+    ans: 2
+  },
+  {
+    q: "W masażu klasycznym grzbietu głaskanie powierzchowne wykonuje się:",
+    opts: ["od kręgosłupa, w kierunku na oba boki.", "wzdłuż kręgosłupa, od wyrostka kolczystego C7 do L5.", "w przestrzeniach międzyżebrowych, w kierunku do kątów żeber.", "wzdłuż grzebieni łopatek, rozpoczynając od wyrostka barkowego łopatki."],
+    ans: 1
+  },
+  {
+    q: "Zastosowanie u pacjenta zbyt mocnych, szybkich i energicznych chwytów manualnego drenażu limfatycznego w terapii obrzęku limfatycznego powoduje:",
+    opts: ["wzrost przekrwienia i zwiększenie obrzęku.", "odpływ płynu obrzękowego w kierunku dystalnym.", "nasilenie i tak zawsze znacznych dolegliwości bólowych.", "obkurczenie naczyń i utrudnienie odpływu krwi i chłonki."],
+    ans: 0
+  },
+  {
+    q: "Podczas wykonania masażu segmentarnego masażysta oddziałuje na narządy wewnętrzne, wykorzystując:",
+    opts: ["łuki odruchowe wywołujące wpływ konsensualny.", "pobudzenie proprioreceptorów stawowych.", "przepływ energii przez meridiany.", "łuki odruchowe skórno-trzewne."],
+    ans: 3
+  },
+  {
+    q: "Po głębokim opracowaniu części podeszwowych stóp jest możliwe pogłębienie skłonu tułowia przy wyprostowanych stawach kolanowych, ponieważ:",
+    opts: ["pobudzone receptory bólowe podeszwowej strony stopy blokują w OUN dostęp informacji o bólu z innych rozciąganych mięśni.", "rozluźnienie struktur na podeszwowej stronie stopy obniża napięcie w pozostałej części łańcucha mięśniowo-powięziowego kończyny dolnej.", "za sprawą łuku odruchowego skórno-trzewnego opracowanie stopy rozluźnia proksymalnie leżące mięśnie.", "głębokie opracowanie stopy poprawia ukrwienie w mięśniach kulszowo-goleniowych."],
+    ans: 1
+  },
+  {
+    q: "W celu uzyskania zmniejszenia pobudliwości układu nerwowego masażysta nie powinien stosować w trakcie masażu techniki:",
+    opts: ["głaskania.", "ugniatania.", "rozcierania.", "oklepywania."],
+    ans: 3
+  },
+  {
+    q: "W celu zlikwidowania obrzęku stawu kolanowego u pacjenta po przebytym 6 miesięcy temu złamaniu w okolicy tego stawu, należy zastosować masaż:",
+    opts: ["izometryczny oraz krioterapię.", "łącznotkankowy oraz okłady parafinowe.", "limfatyczny oraz bandażowanie kompresyjne.", "centryfugalny oraz sollux z filtrem czerwonym."],
+    ans: 2
+  },
+  {
+    q: "Celem rozluźnienia bolesnych napięć mięśni równoległobocznych masażysta powinien wykonać masaż:",
+    opts: ["dłoniowej strony śródręcza każdej z rąk.", "okolicy między górnymi częściami łopatek.", "części dystalnej podeszwowej strony obu stóp.", "okolicy między grzebieniami talerzy biodrowych a dolnymi żebrami."],
+    ans: 1
+  },
+  {
+    q: "Podczas palpacyjnej lokalizacji wyrostka kruczego łopatki opuszki palców należy przyłożyć w okolicy:",
+    opts: ["powyżej głowy kości ramiennej po stronie bocznej.", "poniżej obojczyka w jego części przyśrodkowej.", "powyżej grzebienia łopatki w środkowej części.", "poniżej obojczyka w jego części bocznej."],
+    ans: 3
+  },
+  {
+    q: "Do oceny ograniczenia elastyczności w obrębie tkanki łącznej podskórnej i powięzi należy użyć:",
+    opts: ["kresy diagnostycznej Dicke i rolowania.", "techniki igłowej i dotykania grzbietową stroną ręki.", "rozcierania pionowo ustawionymi palcami i wibracji.", "chwytu na mięsień najdłuższy grzbietu i głaskania powierzchownego."],
+    ans: 0
+  },
+  {
+    q: "Aby zbadać u pacjenta z rwą kulszową w stanie przewlekłym wrażliwość nerwu kulszowego na rozciąganie, masażysta powinien wykonać:",
+    opts: ["próbę uniesienia kończyny przeciwko oporowi w leżeniu przodem.", "próbę uniesienia kończyny przeciwko oporowi w leżeniu tyłem.", "bierne uniesienie całej kończyny w leżeniu tyłem.", "bierne uniesienie podudzia w leżeniu przodem."],
+    ans: 2
+  },
+  {
+    q: "Wskaż ustawienie łopatek i głowy u pacjenta z hiperkifozą:",
+    opts: ["Łopatki są odsunięte od kręgosłupa, głowa jest wysunięta do przodu.", "Łopatki są zbliżone do kręgosłupa, głowa jest wysunięta do przodu.", "Łopatki są odsunięte od kręgosłupa, głowa jest cofnięta.", "Łopatki są zbliżone do kręgosłupa, głowa jest cofnięta."],
+    ans: 0
+  },
+  {
+    q: "Tydzień po zdjęciu opatrunku gipsowego z kończyny, w celu poprawienia elastyczności tkanek oraz zwiększenia ruchomości w stawach objętych wcześniej gipsem, zabieg masażu zaleca się połączyć z:",
+    opts: ["ćwiczeniami czynnymi z oporem.", "biczami szkockimi.", "kąpielą wirową.", "krioterapią."],
+    ans: 2
+  },
+  {
+    q: "Zaburzenia troficzne w obrębie prawego przedramienia i ręki, występujące pod opatrunkiem gipsowym u pacjenta po złamaniu obu kości przedramienia, stanowią wskazanie do zastosowania masażu:",
+    opts: ["ipsilateralnego prawej kończyny dolnej.", "kontralateralnego lewej kończyny górnej.", "centryfugalnego prawego stawu barkowego.", "tensegracyjnego prawego układu więzadła krzyżowo-guzowego."],
+    ans: 1
+  },
+  {
+    q: "U pacjenta po udarze mózgu, u którego występuje obniżone napięcie mięśniowe, należy zastosować masaż:",
+    opts: ["tensegracyjny.", "izometryczny.", "segmentarny.", "klasyczny."],
+    ans: 3
+  },
+  {
+    q: "W przewlekłym zapaleniu stawu kolanowego bez obrzęku, w celu usprawnienia ukrwienia i poprawy funkcjonowania stawu, wykonuje się masaż:",
+    opts: ["limfatyczny całej kończyny.", "segmentarny chorego stawu.", "centryfugalny chorego stawu.", "izometryczny całej kończyny."],
+    ans: 2
+  },
+  {
+    q: "Masaż biurowy \"work-site\" wykonuje się:",
+    opts: ["na krześle, przez luźną odzież, rozpoczynając od grzbietu.", "w leżeniu na brzuchu, rozpoczynając od odsłoniętych kończyn dolnych.", "w leżeniu bokiem na macie, rozpoczynając od odsłoniętej kończyny górnej.", "na fotelu, przez odzież, rozpoczynając od mięśni międzyżebrowych i przedniej strony uda."],
+    ans: 0
+  },
+  {
+    q: "Na zabieg masażu gorącymi kamieniami całego ciała zgłasza się pacjentka z niewielkimi obrzękami pod oczami i cerą naczynkową. W trakcie masażu twarzy należy zastosować:",
+    opts: ["gorące kamienie marmurowe.", "zimne kamienie marmurowe.", "gorące kamienie bazaltowe.", "ciepłe kamienie bazaltowe."],
+    ans: 1
+  },
+  {
+    q: "Która z wymienionych struktur układu nerwowego doprowadza bodźce do ciała komórki?",
+    opts: ["Akson.", "Neuryt.", "Neuron.", "Dendryt."],
+    ans: 3
+  },
+  {
+    q: "Strefy Heada to miejsca:",
+    opts: ["obniżonej wrażliwości dotykowej segmentów skóry w przebiegu chorób wewnętrznych.", "wzmożonej wrażliwości dotykowej segmentów skóry w przebiegu chorób wewnętrznych.", "obniżonej wrażliwości dotykowej segmentów skóry w przebiegu chorób układu nerwowego.", "wzmożonej wrażliwości dotykowej segmentów skóry w przebiegu chorób układu nerwowego."],
+    ans: 1
+  },
+  {
+    q: "Jeśli przyczepy będącego w czynnym napięciu mięśnia oddalają się od siebie, to praca tego mięśnia ma charakter:",
+    opts: ["statyczny.", "izometryczny.", "ekscentryczny.", "koncentryczny."],
+    ans: 2
+  },
+  {
+    q: "Przyczep końcowy mięśnia piersiowego większego znajduje się:",
+    opts: ["na guzku większym kości ramiennej.", "na guzku mniejszym kości ramiennej.", "na grzebieniu guzka większego kości ramiennej.", "na grzebieniu guzka mniejszego kości ramiennej."],
+    ans: 2
+  },
+  {
+    q: "Unerwienie czuciowe skóry twarzy zapewniają włókna nerwu:",
+    opts: ["błędnego.", "twarzowego.", "trójdzielnego.", "dodatkowego."],
+    ans: 2
+  },
+  {
+    q: "Przeciwwskazaniami do stosowania drenażu limfatycznego są utrwalone obrzęki powstałe:",
+    opts: ["po kontuzjach i urazach mięśni.", "po kontuzjach i urazach stawów.", "po amputacji gruczołu piersiowego.", "w przebiegu ostrych stanów zapalnych nerek."],
+    ans: 3
+  },
+  {
+    q: "Przeciwwskazaniem do masażu segmentarnego w chorobach żołądka jest:",
+    opts: ["ropień żołądka.", "przewlekły nieżyt żołądka.", "zaburzenie napięcia ścian żołądka.", "zaburzenie czynności wydzielniczej żołądka."],
+    ans: 0
+  },
+  {
+    q: "Dla której pary mięśni, uwzględniając zasadę warstwowości, wskazano prawidłową kolejność ich opracowywania podczas masażu klasycznego?",
+    opts: ["Mięsień ramienny, a następnie mięsień dwugłowy ramienia.", "Mięsień płaszczkowaty, a następnie mięsień brzuchaty łydki.", "Mięsień nadgrzebieniowy, a następnie mięsień czworoboczny.", "Mięsień pośladkowy wielki, a następnie mięsień gruszkowaty."],
+    ans: 3
+  },
+  {
+    q: "Pozycja siedząca nie może być zastosowana podczas masażu u pacjentów z rozpoznaniem:",
+    opts: ["kręczu szyi.", "przykurczu Volkmana.", "porażenia nerwu twarzowego.", "przewlekłego stanu rwy kulszowej."],
+    ans: 3
+  },
+  {
+    q: "Struktura anatomiczna nazywana „gęsią stopą\" znajduje się na:",
+    opts: ["bocznej powierzchni końca dalszego kości strzałkowej.", "bocznej powierzchni końca bliższego kości strzałkowej.", "przyśrodkowej powierzchni końca dalszego kości piszczelowej.", "przyśrodkowej powierzchni końca bliższego kości piszczelowej."],
+    ans: 3
+  },
+  {
+    q: "Przyczep więzadła właściwego rzepki można zlokalizować palpacyjnie na:",
+    opts: ["głowie strzałki.", "guzowatości kości piszczelowej.", "powierzchni rzepkowej kości udowej.", "wyniosłości międzykłykciowej kości piszczelowej."],
+    ans: 1
+  },
+  {
+    q: "Podczas badania opuszkami palców okolicy bolesnej może wystąpić reakcja miejscowa w postaci:",
+    opts: ["wzrostu temperatury.", "obniżonego napięcia.", "wzmożonego napięcia.", "obniżenia temperatury."],
+    ans: 2
+  },
+  {
+    q: "Pomiar obwodu wykorzystuje się podczas oceny:",
+    opts: ["siły mięśni.", "ruchomości stawu.", "skrócenia kończyny dolnej.", "ruchomości klatki piersiowej."],
+    ans: 3
+  },
+  {
+    q: "W masażu tensegracyjnym, przeprowadzając ocenę wrażliwości uciskowej na kości grochowatej, masażysta będzie wykonywał ucisk:",
+    opts: ["na kończynie górnej, w okolicy nadgarstka pod kłębem kciuka.", "na kończynie górnej, w okolicy nadgarstka pod kłębikiem palca małego.", "na podeszwie stopy, po stronie przyśrodkowej nad głową pierwszej kości śródstopia.", "na stronie bocznej stopy, w połowie odległości między kostką boczną goleni a kością piętową."],
+    ans: 1
+  },
+  {
+    q: "Uszkodzenie układu piramidowego powoduje:",
+    opts: ["porażenie wiotkie.", "porażenie spastyczne.", "zniesienie siły mięśniowej.", "toniczne napięcie mięśniowe."],
+    ans: 1
+  },
+  {
+    q: "Zmiany demielinizacyjne w ośrodkowym układzie nerwowym są typową cechą charakterystyczną dla:",
+    opts: ["udaru mózgu.", "wiądu rdzenia.", "choroby Parkinsona.", "stwardnienia rozsianego."],
+    ans: 3
+  },
+  {
+    q: "W celu rozluźnienia tkanek przed zabiegiem masażu należy wykonać:",
+    opts: ["redresję stawów.", "krioterapię miejscową.", "naświetlania ultrafioletem.", "naświetlania lampą Sollux."],
+    ans: 3
+  },
+  {
+    q: "W leczeniu przewlekłego zapalenia oskrzeli zalecany jest masaż:",
+    opts: ["limfatyczny brzucha i klatki piersiowej.", "limfatyczny grzbietu i klatki piersiowej.", "klasyczny pobudzający mięśnie klatki piersiowej.", "klasyczny rozluźniający mięśnie klatki piersiowej."],
+    ans: 3
+  },
+  {
+    q: "Który rodzaj masażu jest najbardziej efektywny u pacjenta z osłabioną siłą mięśniową?",
+    opts: ["Stawowy.", "Okostnowy.", "Segmentarny.", "Izometryczny."],
+    ans: 3
+  },
+  {
+    q: "Którą technikę masażu należy zastosować w celu usprawnienia funkcjonowania pochewek ścięgnistych?",
+    opts: ["Głaskanie okrężne.", "Wibrację poprzeczną.", "Rozcieranie poprzeczne.", "Ugniatanie ze skręceniem."],
+    ans: 2
+  },
+  {
+    q: "Chwyty określane jako: stojące koło, pompowanie i czerpanie, to podstawowe techniki pracy w masażu:",
+    opts: ["stawowym.", "klasycznym.", "limfatycznym.", "łącznotkankowym."],
+    ans: 2
+  },
+  {
+    q: "Podczas drenażu limfatycznego transport płynu tkankowego do naczyń chłonnych włosowatych odbywa się dzięki:",
+    opts: ["działaniu siły grawitacji.", "pracy mięśni gładkich ścian naczyń chłonnych.", "ruchom oddechowym klatki piersiowej i przepony.", "różnicy ciśnień między przestrzenią pozanaczyniową a światłem naczyń."],
+    ans: 3
+  },
+  {
+    q: "Które objawy wskazują na przetrenowanie organizmu sportowca?",
+    opts: ["Przyrost wagi ciała, wzmożona aktywność psychoruchowa, bóle.", "Duża tolerancja na wysiłek, wzmożone łaknienie, wyrównany nastrój.", "Pogorszenie samopoczucia, rozdrażnienie, bezsenność, zmęczenie, apatia.", "Dobre samopoczucie, nadmierna aktywność fizyczna, brak apetytu, bezsenność."],
+    ans: 2
+  },
+  {
+    q: "Strukturami anatomicznymi narażonymi na silne przeciążenia u sportowca uprawiającego wioślarstwo są:",
+    opts: ["stawy skokowe.", "mięśnie trójgłowe ramienia.", "nasady bliższe kości ramiennych.", "pochewki ścięgniste prostowników nadgarstka."],
+    ans: 3
+  },
+  {
+    q: "Jednym z często występujących urazów u sportowców ćwiczących na kółkach lub na drążku w gimnastyce sportowej, przy niewłaściwym doborze szerokości uchwytu, jest:",
+    opts: ["złamanie kości promieniowej.", "zwichnięcie stawu barkowego.", "skręcenie stawu skokowego górnego.", "nadkłykciowe złamanie kości ramiennej."],
+    ans: 1
+  },
+  {
+    q: "Zastosowanie techniki ugniatania podczas masażu mięśni zmęczonych po wysiłku ma na celu:",
+    opts: ["zmniejszenie utlenowania krwi.", "usunięcie kwaśnych metabolitów.", "usunięcie produktów odżywczych.", "zmniejszenie przekrwienia tkanek."],
+    ans: 1
+  },
+  {
+    q: "Środek poślizgowy nieposiadający działania wspomagającego masaż sportowy to:",
+    opts: ["żel Fastum.", "maść Ben-Gay.", "olejek eteryczny.", "oliwka do masażu."],
+    ans: 3
+  },
+  {
+    q: "W masażu zawodników z urazami sportowymi należy zastosować:",
+    opts: ["talk i mydliny z szarego mydła.", "leki sterydowe i preparaty odżywcze.", "olejki eteryczne i leki homeopatyczne.", "preparaty przeciwzapalne i przeciwbólowe."],
+    ans: 3
+  },
+  {
+    q: "Przed wykonaniem masażu aromaterapeutycznego u pacjenta bezwzględnie należy:",
+    opts: ["określić jednostkę chorobową.", "wprowadzić olejki eteryczne do organizmu.", "wykluczyć ewentualne przeciwwskazania do tego rodzaju masażu.", "ogrzać organizm i doprowadzić do rozszerzenia naczyń krwionośnych."],
+    ans: 2
+  },
+  {
+    q: "Wykonując zabieg masażu klasycznego mięśni powierzchownych klatki piersiowej w celu relaksacyjnym, masażysta podczas głaskania głębokiego powinien kierować ruchy:",
+    opts: ["wzdłuż linii środkowej ciała.", "poprzecznie od linii środkowej ciała w bok.", "skośnie od linii środkowej do łuku żebrowego.", "skośnie od linii środkowej w stronę stawu ramiennego."],
+    ans: 3
+  },
+  {
+    q: "Jednym z przyczepów mięśnia mostkowo-obojczykowo-sutkowego jest:",
+    opts: ["wyrostek mieczykowaty mostka.", "koniec mostkowy obojczyka.", "koniec barkowy obojczyka.", "trzon mostka."],
+    ans: 1
+  },
+  {
+    q: "Które mięśnie odpowiadają za ruch zgięcia w stawie biodrowym?",
+    opts: ["Biodrowo-lędźwiowy i prosty uda.", "Pośladkowy wielki i obszerny boczny.", "Dwugłowy uda i obszerny pośrodkowy.", "Biodrowo-lędźwiowy i pośladkowy średni."],
+    ans: 0
+  },
+  {
+    q: "W której płaszczyźnie zachodzą ruchy w stawach śródręczno-paliczkowych palców II-V?",
+    opts: ["Wyłącznie w strzałkowej.", "Wyłącznie w poprzecznej.", "W strzałkowej i czołowej.", "W czołowej i poprzecznej."],
+    ans: 2
+  },
+  {
+    q: "Troczek górny mięśni strzałkowych znajduje się pomiędzy:",
+    opts: ["tylną powierzchnią kości piszczelowej i strzałkowej.", "kostką boczną i powierzchnią boczną kości piętowej.", "przednią powierzchnią kości piszczelowej i strzałkowej.", "kostką przyśrodkową i powierzchnią przyśrodkową kości piętowej."],
+    ans: 1
+  },
+  {
+    q: "Przeciwwskazaniem do stosowania masażu podwodnego jest:",
+    opts: ["mózgowe porażenie dziecięce.", "mialgia wynikająca z przeciążenia.", "stan świeżo po zawale mięśnia sercowego.", "choroba Bechterewa w okresie przewlekłym."],
+    ans: 2
+  },
+  {
+    q: "Wskazaniem do masażu izometrycznego jest:",
+    opts: ["przykurcz po porażeniu nerwu łokciowego.", "wiotkość mięśni po udarze mózgu.", "osłabienie mięśni po urazie stawu.", "obrzęk po naderwaniu mięśnia."],
+    ans: 2
+  },
+  {
+    q: "Który objaw chorobowy jest wskazaniem do stosowania rozcierań podczas masażu klasycznego?",
+    opts: ["Żylak.", "Geloza.", "Obrzęk.", "Przetoka."],
+    ans: 1
+  },
+  {
+    q: "Masaż tensegracyjny układu mięśnia najszerszego grzbietu należy zawsze rozpocząć od:",
+    opts: ["kości grochowatej wzdłuż przedramienia do nadkłykcia przyśrodkowego kości ramiennej.", "miejsca najbardziej oddalonego od lokalizacji bólu w obrębie tego układu.", "miejsca lokalizacji bólu w obrębie układu powierzchownego tylnego.", "kości piętowej, wzdłuż przegrody mięśniowej do głowy strzałki."],
+    ans: 1
+  },
+  {
+    q: "Przyłożenie oporu w tylnej, dystalnej części podudzia stosuje się w drugiej fazie masażu izometrycznego mięśnia:",
+    opts: ["pośladkowego wielkiego.", "piszczelowego tylnego.", "czworogłowego uda.", "dwugłowego uda."],
+    ans: 3
+  },
+  {
+    q: "Przed przystąpieniem do oceny tkanek i terapii segmentarnej masażysta powinien poznać wszystkie:",
+    opts: ["zmiany odruchowe występujące u pacjenta.", "punkty maksymalne występujące u pacjenta.", "przesunięcia odruchowe, które mogą wystąpić u pacjenta.", "reakcje uczuleniowe, które mogą wystąpić u pacjenta po zastosowaniu środków poślizgowych."],
+    ans: 2
+  },
+  {
+    q: "Wskaż wpływ masażu klasycznego na funkcjonowanie układu pokarmowego:",
+    opts: ["Zmniejsza uczucie głodu.", "Poprawia wchłanianie substancji odżywczych do żołądka.", "Normalizuje napięcie mięśni gładkich przewodu pokarmowego.", "Przepycha masy kałowe przy niedrożności przewodu pokarmowego."],
+    ans: 2
+  },
+  {
+    q: "Celem wykonania drenażu limfatycznego u pacjentki po mastektomii jest:",
+    opts: ["uelastycznienie tkanek okołostawowych.", "rozgrzanie tkanek w obrębie kończyny górnej.", "usprawnienie funkcjonowania układu chłonnego.", "poprawa ukrwienia tkanek w obrębie rany pooperacyjnej."],
+    ans: 2
+  },
+  {
+    q: "Masaż klasyczny klatki piersiowej wykonany u pacjenta z przewlekłą obturacyjną chorobą płuc powoduje:",
+    opts: ["wzrost transportu tlenu z krwi do pęcherzyków płucnych.", "zwiększenie ilości wdychanego powietrza.", "spłycenie i przyspieszenie oddechu.", "zmniejszenie wydalania śluzu."],
+    ans: 1
+  },
+  {
+    q: "W II fazie masażu izometrycznego mięśnia dwugłowego uda należy ułożyć pacjenta w pozycji leżenia:",
+    opts: ["przodem, z kończyną dolną zgiętą w stawie kolanowym.", "na boku, z wyprostowanymi stawami kolanowymi.", "tyłem, z wałkiem pod stawami kolanowymi.", "na boku, ze zgiętymi stawami kolanowymi."],
+    ans: 0
+  },
+  {
+    q: "Lokalizując palpacyjnie wyrostek rylcowaty kości promieniowej, należy przyłożyć opuszki palców w części:",
+    opts: ["dystalnej, tylno-przyśrodkowej przedramienia.", "proksymalnej, przyśrodkowej przedramienia.", "proksymalnej, bocznej przedramienia.", "dystalnej, bocznej przedramienia."],
+    ans: 3
+  },
+  {
+    q: "W części bliższej kości udowej od strony bocznej uda palpacyjnie można zlokalizować:",
+    opts: ["głowę kości.", "krętarz większy.", "krętarz mniejszy.", "nadkłykieć boczny."],
+    ans: 1
+  },
+  {
+    q: "Podczas oceny palpacyjnej mięśnia dwugłowego uda należy chwycić wał skórno-mięśniowy w okolicy uda po stronie:",
+    opts: ["tylno-bocznej.", "przednio-bocznej.", "tylno-przyśrodkowej.", "przednio-przyśrodkowej."],
+    ans: 0
+  },
+  {
+    q: "Taśmy centymetrowej nie stosuje się podczas oceny:",
+    opts: ["ruchomości klatki piersiowej przed masażem segmentarnym.", "zakresu ruchu w stawie przed masażem klasycznym.", "masy mięśniowej przed masażem izometrycznym.", "wielkości obrzęku przed drenażem limfatycznym."],
+    ans: 1
+  },
+  {
+    q: "Które postępowanie jest zgodne z zasadami łączenia zabiegów fizykalnych?",
+    opts: ["Po masażu stosuje się promieniowanie podczerwone.", "Po masażu stosuje się promieniowanie ultrafioletowe.", "Promieniowanie podczerwone stosuje się przed masażem.", "Promieniowanie ultrafioletowe stosuje się przed masażem."],
+    ans: 2
+  },
+  {
+    q: "U pacjenta ze zdiagnozowanym samoistnym porażeniem nerwu twarzowego należy zabieg masażu klasycznego połączyć:",
+    opts: ["z ćwiczeniami rozciągającymi.", "z ćwiczeniami rozluźniającymi.", "z naświetlaniem lampą kwarcową.", "z naświetlaniem lampą na podczerwień."],
+    ans: 3
+  },
+  {
+    q: "Który rodzaj masażu jest przeciwwskazany w przypadku pacjenta z chorobą Parkinsona?",
+    opts: ["Stawowy.", "Klasyczny.", "Izometryczny.", "Tensegracyjny."],
+    ans: 2
+  },
+  {
+    q: "Który zabieg jest wskazany u pacjenta, u którego 3 tygodnie wcześniej wykonano amputację kończyny dolnej na poziomie uda?",
+    opts: ["Masaż limfatyczny.", "Masaż segmentarny.", "Masaż wirowy kikuta.", "Masaż klasyczny kikuta."],
+    ans: 3
+  },
+  {
+    q: "W przypadku zabiegu drenażu limfatycznego u pacjenta z pourazowym obrzękiem stawu skokowego należy po opracowaniu centralnym przystąpić do masażu okolicy:",
+    opts: ["uda.", "stopy.", "podudzia.", "pachwiny."],
+    ans: 0
+  },
+  {
+    q: "Podczas wykonywania masażu klasycznego o charakterze rozluźniającym właściwe jest:",
+    opts: ["ugniatanie na brzuścu mięśnia, poprzecznie do jego włókien.", "uciskanie pulsacyjne na przyczepach i ścięgnach mięśnia.", "ugniatanie na brzuścu mięśnia, wzdłuż jego włókien.", "uciskanie pulsacyjne wzdłuż całego mięśnia."],
+    ans: 2
+  },
+  {
+    q: "W przypadku pacjenta z rwą kulszową w podostrym okresie choroby należy zastosować masaż klasyczny o charakterze:",
+    opts: ["pobudzającym w obrębie lędźwi i tylnej części kończyny dolnej.", "rozluźniającym w obrębie lędźwi i tylnej części kończyny dolnej.", "odżywczym w obrębie lędźwi i przedniej części kończyny dolnej.", "rozluźniającym w obrębie lędźwi i przedniej części kończyny dolnej."],
+    ans: 1
+  },
+  {
+    q: "W przypadku pacjenta z ręką szponiastą, wynikającą z uszkodzenia nerwu łokciowego na poziomie stawu łokciowego, bez występującego obrzęku, w początkowym okresie kompensacji należy wykonać masaż klasyczny w obszarze:",
+    opts: ["kończyny górnej, z pominięciem stawu łokciowego.", "przedramienia stawu łokciowego i ramienia.", "całej kończyny górnej.", "dłoni i nadgarstka."],
+    ans: 0
+  },
+  {
+    q: "Który masaż należy wykonać w okresie przejściowym u zawodnika uprawiającego gimnastykę sportową?",
+    opts: ["Segmentarny grzbietu.", "Klasyczny całego ciała.", "Wirowy kończyn górnych.", "Izometryczny mięśni kończyn dolnych."],
+    ans: 1
+  },
+  {
+    q: "Do gabinetu masażu zgłasza się 30-letnia kobieta na masaż relaksacyjny, która chce wykorzystać godzinną przerwę w pracy. Który rodzaj masażu należy zaproponować pacjentce?",
+    opts: ["Stawowy.", "Klasyczny.", "Segmentarny.", "Izometryczny."],
+    ans: 1
+  },
+  {
+    q: "Do gabinetu masażu zgłosiła się pacjentka na zabieg drenażu limfatycznego twarzy, szyi i dekoltu. Który z kierunków wykonania tego zabiegu nie jest właściwy?",
+    opts: ["Od brody do kątów żuchwy.", "Od skrzydełek nosa do skroni.", "Od linii włosów do nasady nosa.", "Od kątów żuchwy do dołów nadobojczykowych."],
+    ans: 2
+  },
+  {
+    q: "Ocena skutków próby uczuleniowej wykonanej przed pierwszym masażem aromaterapeutycznym jest możliwa po upływie:",
+    opts: ["jednego dnia.", "pięciu dni.", "10 minut.", "30 minut."],
+    ans: 0
+  },
+  {
+    q: "Które stwierdzenie jest zgodne z zasadami wykonywania masażu?",
+    opts: ["Maksymalna liczba powtórzeń skurczów w drugiej fazie masażu izometrycznego wynosi 20.", "Bodziec masażu powinien być tak silny, jak to tylko możliwe, i tak słaby, jak to konieczne.", "Masaż segmentarny wykonuje się tylko do usunięcia zmian odruchowych.", "Masaż stawowy wykonuje się w kierunku od szpary stawowej."],
+    ans: 2
+  },
+  {
+    q: "Reakcją organizmu na prawidłowo wykonany masaż klasyczny jest:",
+    opts: ["poprawienie odżywienia mięśni.", "spowolnienie procesu rogowacenia naskórka.", "poprawienie agregacji komórek tłuszczowych.", "spowolnienie procesu regeneracji kości po złamaniu."],
+    ans: 0
+  },
+  {
+    q: "Podczas wykonywania masażu klasycznego w celu normalizacji napięcia spoczynkowego mięśnia i poprawy czucia głębokiego masażysta powinien zastosować przede wszystkim technikę:",
+    opts: ["oklepywania.", "wstrząsania.", "rozcierania.", "ugniatania."],
+    ans: 3
+  },
+  {
+    q: "W kanale nadgarstka między wyniosłościami promieniową i łokciową przebiega ścięgno mięśnia:",
+    opts: ["prostownika łokciowego nadgarstka.", "zginacza powierzchownego palców.", "zginacza krótkiego palca małego.", "prostownika palców."],
+    ans: 1
+  },
+  {
+    q: "Zastosowanie techniki wibracji podczas masażu kończyn górnych jest przeciwwskazane w przypadku:",
+    opts: ["reumatoidalnego zapalenia stawów.", "zmian zwyrodnieniowych stawów.", "choroby Raynauda.", "koślawych kolan."],
+    ans: 2
+  },
+  {
+    q: "Czas trwania pojedynczego zabiegu masażu u osoby dorosłej nie zależy od:",
+    opts: ["rodzaju schorzenia rozpoznanego u pacjenta.", "aktualnego stanu zdrowia pacjenta.", "wielkości powierzchni masowanej.", "płci osoby masowanej."],
+    ans: 3
+  },
+  {
+    q: "W masażu klasycznym grzbietu głaskanie głębokie wykonuje się:",
+    opts: ["wzdłuż grzebieni łopatek, rozpoczynając od wyrostka barkowego łopatki.", "w przestrzeniach międzyżebrowych, w kierunku do kątów żeber.", "od kręgosłupa, w kierunku na oba boki dołów pachowych.", "wzdłuż kręgosłupa, od wyrostka kolczystego C7 do L5."],
+    ans: 2
+  },
+  {
+    q: "Rozcieranie klasyczne okolicy stawu wpływa na:",
+    opts: ["nagromadzenie się produktów przemiany materii w tkankach okołostawowych.", "przyspieszenie metabolizmu komórkowego torebki stawowej.", "zmniejszenie ilości wydzielanej mazi w stawie.", "usunięcie obrzęku wewnątrzstawowego."],
+    ans: 1
+  },
+  {
+    q: "Technika roztrząsania stosowana w masażu jest odmianą:",
+    opts: ["rozcierania.", "ugniatania.", "rolowania.", "wibracji."],
+    ans: 3
+  },
+  {
+    q: "Przyczep początkowy głowy przyśrodkowej mięśnia mostkowo-obojczykowo-sutkowego wyszukuje się palpacyjnie na wysokości:",
+    opts: ["wyrostka rylcowatego kości skroniowej.", "wyrostka sutkowego kości skroniowej.", "końca mostkowego obojczyka.", "rękojeści mostka."],
+    ans: 3
+  },
+  {
+    q: "Ból umiejscowiony w okolicy przyczepu mięśni prostowników nadgarstka i palców do nadkłykcia bocznego kości ramiennej jest objawem wskazującym na zespół:",
+    opts: ["cieśni kanału nadgarstka.", "łokcia tenisisty.", "łokcia golfisty.", "de Quervaina."],
+    ans: 1
+  },
+  {
+    q: "Choroba o podłożu autoimmunologicznym, prowadząca do powstawania zmian zwyrodnieniowo-przeprostnych oraz upośledzenia funkcji stawów, której jednym z objawów jest sztywność poranna, to:",
+    opts: ["zesztywniające zapalenie stawów.", "reumatoidalne zapalenie stawów.", "stwardnienie rozsiane.", "twardzina układowa."],
+    ans: 1
+  },
+  {
+    q: "Wadę kończyny dolnej polegającą na ustawieniu stopy w pozycji zgięcia podeszwowego, odwrócenia i przywiedzenia, określa się jako stopę:",
+    opts: ["końsko-szpotawą.", "płasko-koślawą.", "wydrążoną.", "piętową."],
+    ans: 0
+  },
+  {
+    q: "Wada postawy charakteryzująca się cofnięciem dolnej części mostka wraz z przylegającymi żebrami nazywa się:",
+    opts: ["klatką piersiową lejkowatą.", "klatką piersiową kurzą.", "garbem żebrowym.", "skoliozą."],
+    ans: 0
+  },
+  {
+    q: "U 8-miesięcznego pacjenta z lewostronnym wrodzonym kręczem szyi pochodzenia mięśniowego masażysta w celu rozluźnienia, a następnie rozciągnięcia przykurczonych mięśni powinien wykonać masaż:",
+    opts: ["klasyczny uzupełniony masażem punktowym.", "klasyczny uzupełniony masażem stawowym.", "segmentarny uzupełniony elektroterapią.", "segmentarny uzupełniony krioterapią."],
+    ans: 0
+  },
+  {
+    q: "U pacjenta skarżącego się na ogólne zmęczenie psychofizyczne, zaburzenia snu i nadmierny stres, masażysta w celu poprawy stanu ogólnego powinien wykonać masaż:",
+    opts: ["gorącymi kamieniami całego ciała.", "izometryczny kończyn dolnych.", "limfatyczny kończyn górnych.", "segmentarny grzbietu."],
+    ans: 0
+  },
+  {
+    q: "Odpowiednią pozycją do wykonania masażu izometrycznego mięśnia trójgłowego łydki jest:",
+    opts: ["leżenie na boku strony masowanej z ugiętym stawem kolanowym.", "leżenie przodem, wałek włożony pod stawami skokowymi.", "leżenia tyłem z nogami prostymi w stawach kolanowych.", "pozycja siedząca z podudziami i stopami zwieszonymi."],
+    ans: 1
+  },
+  {
+    q: "Odstawanie przyśrodkowego brzegu łopatki i jednoczesny brak unoszenia kończyny górnej ponad poziom jest objawem porażenia mięśnia:",
+    opts: ["podłopatkowego.", "podgrzebieniowego.", "zębatego przedniego.", "piersiowego większego."],
+    ans: 2
+  },
+  {
+    q: "U kobiety w 5. miesiącu ciąży fizjologicznej niepowikłanej, której lekarz zalecił zabiegi masażu celem profilaktyki wystąpienia dolegliwości bólowych odcinka lędźwiowego kręgosłupa, masażysta powinien wykonać masaż:",
+    opts: ["relaksacyjny grzbietu.", "segmentarny miednicy.", "limfatyczny całościowy.", "izometryczny pośladków."],
+    ans: 0
+  },
+  {
+    q: "Sportowcy podnoszący ciężary, ze względu na duże napięcia mięśniowe, są narażeni na zerwania mięśnia:",
+    opts: ["brzuchatego łydki.", "czworogłowego uda.", "zębatego przedniego.", "dwugłowego ramienia."],
+    ans: 3
+  },
+  {
+    q: "W przerwie pomiędzy startami lub bezpośrednio po nich dla regeneracji mięśni zawodnika masażysta powinien wykonać masaż:",
+    opts: ["startowy.", "treningowy.", "powysiłkowy.", "podtrzymujący."],
+    ans: 2
+  },
+  {
+    q: "Podczas masażu treningowego u sportowców pływających kraulem masażysta powinien przede wszystkim opracować:",
+    opts: ["mięśnie i stawy okolicy miednicy.", "mięśnie okolicy karku i miednicy.", "mięśnie i stawy kończyn dolnych i górnych.", "mięśnie klatki piersiowej i powłok brzusznych."],
+    ans: 2
+  },
+  {
+    q: "Rozcieranie podłużne podczas wykonywania masażu sportowego grzbietu należy wykonać:",
+    opts: ["podstawą dłoni obu rąk.", "opuszkami palców.", "kłębikami obu rąk.", "całymi dłońmi."],
+    ans: 3
+  },
+  {
+    q: "W celu restytucji powysiłkowej maratończyka w godzinę po zakończeniu biegu należy zastosować:",
+    opts: ["masaż centryfugalny stawów kończyn dolnych obniżający warunki ślizgowe powierzchni stawowych.", "manualny drenaż limfatyczny kończyn dolnych odprowadzający metabolity przemiany materii.", "masaż tensegracyjny słabszej strony ciała zmniejszający napięcie skróconych struktur.", "masaż izometryczny mięśni kończyn dolnych wzmacniający siłę tych mięśni."],
+    ans: 1
+  },
+  {
+    q: "W celu poprawy odżywienia mięśni kończyn dolnych po masażu kondycyjnym u kolarza należy zastosować:",
+    opts: ["żel witaminowy.", "spray chłodzący.", "maść przeciwzapalną.", "maść przeciwbólową."],
+    ans: 0
+  },
+  {
+    q: "Której techniki nie stosuje się podczas wykonywania kosmetycznego masażu twarzy?",
+    opts: ["Głaskania policzków.", "Rolowania dolnych powiek.", "Rozcierania w okolicy skroni.", "Oklepywania muskającego policzków."],
+    ans: 1
+  },
+  {
+    q: "W masażu startowym kończyn dolnych u sprintera, biorącego udział w zawodach na otwartym stadionie w chłodny dzień, należy zastosować środki wspomagające masaż o charakterze:",
+    opts: ["przeciwbólowym.", "natłuszczającym.", "rozgrzewającym.", "chłodzącym."],
+    ans: 2
+  },
+  {
+    q: "W trakcie wykonywania masażu limfatycznego dochodzi do:",
+    opts: ["zmniejszenia ukrwienia tkanek.", "podwyższenia napięcia mięśniowego.", "zaburzenia dystrybucji substancji odżywczych.", "poprawy przepływów naczyniowych płynów ustrojowych."],
+    ans: 3
+  },
+  {
+    q: "Akineza, sztywność, drżenie i maskowatość twarzy to objawy charakterystyczne choroby:",
+    opts: ["Heinego-Medina.", "Bechterewa.", "Parkinsona.", "Raynauda."],
+    ans: 2
+  },
+  {
+    q: "Wskazaniem do wykonania masażu izometrycznego jest:",
+    opts: ["obniżona siła mięśni.", "opóźniony zrost kości.", "przykurcz okołostawowy.", "nadmierne napięcie mięśni."],
+    ans: 0
+  },
+  {
+    q: "Zespół objawów w postaci nagłego bólu okolicy lędźwiowej, promieniującego do pośladka, tylnej powierzchni uda i podudzia oraz stopy nazywa się:",
+    opts: ["rwą udową.", "rwą kulszową.", "zablokowaniem stawów międzywyrostkowych.", "zablokowaniem stawów krzyżowo-biodrowych."],
+    ans: 1
+  },
+  {
+    q: "Ocena pacjenta przeprowadzana przez masażystę przed wykonaniem zabiegu masażu nie obejmuje:",
+    opts: ["badania tętna i ciśnienia krwi u pacjentów w wieku podeszłym.", "wywiadu dotyczącego obecnego schorzenia narządu ruchu.", "osłuchiwania płuc i badania powłok brzusznych.", "całościowego badania postawy ciała pacjenta."],
+    ans: 2
+  },
+  {
+    q: "Siła mięśni badana testem Lovetta została oceniona na 3, co oznacza, że pacjent wykonał ruch czynny:",
+    opts: ["wspomagany.", "bez obciążenia.", "z niewielkim oporem.", "z maksymalnym oporem."],
+    ans: 1
+  },
+  {
+    q: "W okresie porażenia mięśni po uszkodzeniu nerwu promieniowego w obrębie kończyny górnej stosuje się:",
+    opts: ["masaż klasyczny zginaczy ręki i palców.", "redresję przykurczu wyprostnego ręki i palców.", "manualny drenaż limfatyczny kończyny górnej.", "masaż izometryczny prostowników ręki i palców."],
+    ans: 0
+  },
+  {
+    q: "Wada stopy polegająca na tym, że chory chodzi na palcach, opierając ciężar ciała na głowach kości śródstopia, jest nazywana stopą:",
+    opts: ["wydrążoną.", "koślawą.", "piętową.", "końską."],
+    ans: 3
+  },
+  {
+    q: "Do procedur stosowanych w drenażu autogennym u pacjentów z przewlekłą obturacyjną chorobą płuc nie zalicza się:",
+    opts: ["serii oddechów z różnymi objętościami powietrza.", "serii wibracji ręcznej na okolicę mostka.", "technik natężonego wydechu.", "technik efektywnego kaszlu."],
+    ans: 1
+  },
+  {
+    q: "Celem masażu w okresie rekonwalescencji po odoskrzelowym zapaleniu płuc jest:",
+    opts: ["intensywne przekrwienie płuc.", "pobudzenie układu nerwowego.", "udrożnienie drzewa oskrzelowego.", "zmniejszenie elastyczności klatki piersiowej."],
+    ans: 2
+  },
+  {
+    q: "Przy skręceniu stawu skokowego II stopnia, bezpośrednio po usunięciu opatrunku gipsowego wykonuje się masaż:",
+    opts: ["limfatyczny chorej kończyny, celem usunięcia obrzęku tkanek.", "centryfugalny, celem odżywienia unieruchomionego stawu.", "kontralateralny chorej kończyny, celem odżywienia tkanek.", "izometryczny, celem poprawy siły mięśni."],
+    ans: 0
+  },
+  {
+    q: "W przypadku choroby zwyrodnieniowej stawu kolanowego, w celu zwiększenia masy mięśniowej przy występujących zanikach mięśni okolicy stawu kolanowego, masażysta powinien zastosować masaż:",
+    opts: ["izometryczny przedniej grupy mięśni uda.", "kontralateralny zdrowej kończyny.", "relaksacyjny mięśni podudzia.", "centryfugalny chorego stawu."],
+    ans: 0
+  },
+  {
+    q: "Przed zaprotezowaniem, w okresie do dwóch tygodni od amputacji kończyny powyżej kolana, przy niewygojonej ranie, masażysta powinien zastosować masaż:",
+    opts: ["limfatyczny kikuta.", "klasyczny z uruchamianiem blizny.", "kontralateralny kończyny symetrycznej.", "klasyczny z pobudzeniem mięśni grupy przyśrodkowej i tylnej uda."],
+    ans: 2
+  },
+  {
+    q: "W przypadku koślawości kolan, w obrębie struktur mięśnia półścięgnistego, półbłoniastego i czworogłowego uda należy wykonać masaż o charakterze:",
+    opts: ["pobudzającym, stosując powierzchowne rozcieranie i słabą wibrację.", "pobudzającym, stosując głębokie rozcieranie i intensywną wibrację.", "rozluźniającym, stosując powierzchowne głaskania i rozcierania.", "rozluźniającym, stosując ugniatania i wstrząsania."],
+    ans: 1
+  },
+  {
+    q: "Masaż klasyczny klatki piersiowej w ułożeniu na boku rozpoczyna się od:",
+    opts: ["głaskania poprzecznego palcami 2-5 wzdłuż przebiegu żeber.", "rozcierania poprzecznego palcami 2-5 wzdłuż przebiegu żeber.", "głaskania podłużnego całymi dłońmi w linii pachowej od talerza biodrowego do dołu pachowego.", "rozcierania podłużnego całymi dłońmi w linii pachowej od talerza biodrowego do dołu pachowego."],
+    ans: 2
+  },
+  {
+    q: "W jaki sposób przeprowadza się technikę sedatywną masażu punktowego?",
+    opts: ["W wolnym tempie, z silnym uciskiem.", "W szybkim tempie, z silnym uciskiem.", "W wolnym tempie, z lekkim uciskiem.", "W szybkim tempie, z lekkim uciskiem."],
+    ans: 0
+  },
+  {
+    q: "Które obszary opracowuje się obligatoryjnie podczas wykonywania manualnego drenażu limfatycznego przy lokalizacji obrzęku w obrębie głowy?",
+    opts: ["Doły nadobojczykowe i węzły szyjne głębokie.", "Węzły szyjne głębokie i węzły pachwinowe.", "Doły nadobojczykowe i węzły pachowe.", "Powłoki brzuszne i węzły pachwinowe."],
+    ans: 0
+  },
+  {
+    q: "Aby przeciwdziałać występowaniu mrowienia i drętwienia ręki, podczas opracowywania segmentarnego mięśnia nadgrzebieniowego i podgrzebieniowego masażysta powinien opracować:",
+    opts: ["lewy brzeg klatki piersiowej.", "skroń i okolicę czoła.", "okolicę mostka.", "dół pachowy."],
+    ans: 3
+  },
+  {
+    q: "Masaż startowy u zawodnika uprawiającego pchnięcie kulą obejmuje:",
+    opts: ["dokładny masaż całego ciała, ze szczególnym opracowaniem mięśni obręczy barkowej.", "krótki masaż mięśni skracających tułów oraz zginających kończynę górną wypychającą kulę.", "dokładny masaż grzbietu oraz mięśni przywodzących i odwodzących w stawach biodrowych.", "krótki masaż obręczy barkowej, mięśni skracających tułów oraz prostujących kończynę górną wypychającą kulę."],
+    ans: 3
+  },
+  {
+    q: "Wstrząsanie o dużej amplitudzie i małej częstotliwości stosowane przez masażystę podczas zabiegu masażu sportowego ma na celu:",
+    opts: ["pobudzić układ nerwowy.", "wpłynąć pobudzająco na mięśnie.", "wpłynąć uspokajająco na mięśnie.", "wyciszyć układ krążenia poprzez wzrost tętna."],
+    ans: 2
+  },
+  {
+    q: "W okresie ostrym po kontuzji związanej z uszkodzeniem łąkotek masaż sportowca powinien obejmować:",
+    opts: ["masaż klasyczny chorej kończyny z opracowaniem stawu kolanowego chorej kończyny.", "drenaż limfatyczny łącznie z opracowaniem stawu kolanowego chorej kończyny.", "masaż centryfugalny stawu kolanowego chorej kończyny.", "masaż kontralateralny w trakcie unieruchomienia."],
+    ans: 3
+  },
+  {
+    q: "Który rodzaj masażu jest wskazany w odnowie biologicznej sportowców wyczynowych z obrzękami powysiłkowymi kończyn dolnych?",
+    opts: ["Punktowy.", "Limfatyczny.", "Izometryczny.", "Kontralateralny."],
+    ans: 1
+  },
+  {
+    q: "Przy cerze łojotokowej i z trądzikiem nie przeprowadza się masażu kosmetycznego klasycznego ze względu na możliwość:",
+    opts: ["rozprzestrzeniania się zakażenia bakteryjnego skóry.", "zwiększenia ukrwienia zmienionej chorobowo skóry.", "pobudzenia gruczołów łojowych do ich opróżniania.", "zaburzenia odżywienia skóry."],
+    ans: 0
+  },
+  {
+    q: "Wskazaniem do masażu gorącymi kamieniami jest:",
+    opts: ["brak czucia powierzchownego.", "wzmożone napięcie mięśni.", "zakrzepowe zapalenie żył.", "pierwszy trymestr ciąży."],
+    ans: 1
+  },
+  {
+    q: "Efektami przeprowadzenia zabiegu masażu z wykorzystaniem stempli ziołowych są:",
+    opts: ["pobudzenie i aktywacja układu nerwowego.", "wzmożenie bólu i upośledzenie krążenia.", "wzrost napięcia i rozgrzanie tkanek.", "rozluźnienie i regeneracja mięśni."],
+    ans: 3
+  },
+  {
+    q: "W masażu kosmetycznym u kobiety głaskanie poprzeczne klatki piersiowej wykonywane stronami dłoniowymi obu rąk przebiega:",
+    opts: ["od mostka do linii pachowej środkowej w trzech pasmach z ominięciem brodawki sutkowej.", "od mostka do linii pachowej środkowej w dwóch pasmach z ominięciem gruczołu piersiowego.", "od linii pachowych przednich po łukach żebrowych wzdłuż mostka do stawów barkowych w dwóch pasmach z ominięciem gruczołu piersiowego.", "od linii pachowych przednich po łukach żebrowych wzdłuż mostka do stawów barkowych w trzech pasmach z ominięciem brodawki sutkowej."],
+    ans: 1
+  },
+  {
+    q: "W ruchu odwodzenia ramienia do kąta 90° nie uczestniczy:",
+    opts: ["głowa długa mięśnia dwugłowego ramienia.", "część środkowa mięśnia naramiennego.", "mięsień nadgrzebieniowy.", "mięsień podłopatkowy."],
+    ans: 3
+  },
+  {
+    q: "Który z nerwów czaszkowych jest typowym nerwem mieszanym czuciowo-ruchowym?",
+    opts: ["Okoruchowy.", "Wzrokowy.", "Twarzowy.", "Węchowy."],
+    ans: 2
+  },
+  {
+    q: "Strukturą wchodzącą w skład stawu ramienno-łokciowego jest:",
+    opts: ["główka kości ramiennej.", "bloczek kości ramiennej.", "dołek głowy kości promieniowej.", "wcięcie promieniowe kości łokciowej."],
+    ans: 1
+  },
+  {
+    q: "W przypadku zespołu bolesnego barku przeciwwskazaniem do masażu klasycznego obręczy barkowej jest:",
+    opts: ["dysfunkcja kaletki podbarkowej.", "zwłóknienie i przykurcz torebki stawowej.", "częściowe naderwanie ścięgien stożka rotatorów.", "rana po zespoleniu przerwanych struktur stożka rotatorów."],
+    ans: 3
+  },
+  {
+    q: "Podczas wykonywania drenażu limfatycznego kończyny dolnej w obrzęku żylno-limfatycznym masażysta powinien stosować zasadę:",
+    opts: ["stopniowego rozgrzewania tkanek w trakcie całego zabiegu masażu.", "opracowania zbiorczych pni chłonnych głębokich na początku zabiegu.", "intensywnego rozgrzania tkanek na początku i na końcu zabiegu masażu.", "opracowania regionalnych węzłów chłonnych na początku i na końcu zabiegu."],
+    ans: 3
+  },
+  {
+    q: "U pacjenta z zaawansowaną postacią przewlekłej obturacyjnej choroby płuc można zaobserwować:",
+    opts: ["obniżenie wysokości barków.", "nadmierną ruchomość łopatek.", "obniżone napięcia kres karkowych.", "nadmierne napięcie mięśni wdechowych."],
+    ans: 3
+  },
+  {
+    q: "W celu zmniejszenia dolegliwości bólowych w odcinku lędźwiowym u pacjenta w pozycji leżenia przodem masażysta powinien:",
+    opts: ["włożyć wałek pod stawy kolanowe pacjenta.", "podłożyć klin pod klatkę piersiową pacjenta.", "włożyć klin pomiędzy kończyny dolne pacjenta.", "podłożyć wałek pod brzuch."],
+    ans: 3
+  },
+  {
+    q: "Przyczep początkowy głowy długiej mięśnia trójgłowego ramienia znajduje się:",
+    opts: ["na guzku podpanewkowym łopatki.", "na guzku nadpanewkowym łopatki.", "w dole podgrzebieniowym łopatki.", "w dole podłopatkowym łopatki."],
+    ans: 0
+  },
+  {
+    q: "Odstawanie przyśrodkowego brzegu łopatki jest objawem porażenia mięśnia:",
+    opts: ["nadgrzebieniowego.", "podgrzebieniowego.", "zębatego przedniego.", "piersiowego większego."],
+    ans: 2
+  },
+  {
+    q: "Skrócenie mięśnia mostkowo-obojczykowo-sutkowego z powodu jego zbliznowacenia to:",
+    opts: ["kręcz szyi.", "skolioza idiopatyczna.", "dyskopatia odcinka szyjnego.", "złamanie trzonu kręgu szyjnego."],
+    ans: 0
+  },
+  {
+    q: "Który czynnik nie ma wpływu na występowanie obrzęków kończyn dolnych?",
+    opts: ["Nadmierna podaż soli w diecie.", "Niedostateczne nawodnienie organizmu.", "Odzież, uciskająca okolice pachwin, kolan i brzucha.", "Umiarkowana aktywność fizyczna dostosowana do stanu klinicznego pacjenta."],
+    ans: 3
+  },
+  {
+    q: "Nagły silny ból w dolnym odcinku podudzia, brak ruchu zgięcia podeszwowego stopy z towarzyszącym obrzękiem mogą świadczyć o:",
+    opts: ["zerwaniu ścięgna Achillesa.", "zapaleniu stawu skokowego górnego.", "przeciążeniu mięśnia płaszczkowatego.", "złamaniu stawu śródstępno-paliczkowego palucha stopy."],
+    ans: 0
+  },
+  {
+    q: "U pacjenta po odmrożeniu I stopnia palców stóp w celu poprawy ukrwienia tkanek należy zastosować połączenie masażu klasycznego z masażem:",
+    opts: ["wirowym kończyn dolnych.", "limfatycznym kończyn dolnych.", "izometrycznym kończyn dolnych.", "natryskowym biczowym kończyn dolnych."],
+    ans: 0
+  },
+  {
+    q: "Chwyt nadkolcowy wykonywany jest podczas masażu:",
+    opts: ["klasycznego powłok brzusznych.", "kontralateralnego kończyny dolnej.", "segmentarnego w okolicy kręgosłupa.", "drenażu limfatycznego kończyny górnej."],
+    ans: 2
+  },
+  {
+    q: "Opracowanie dołu pachowego w masażu segmentarnym może skutkować wystąpieniem przesunięć odruchowych w postaci:",
+    opts: ["zawrotów głowy.", "uczucia nudności.", "problemów jelitowych.", "dolegliwości sercowych."],
+    ans: 3
+  },
+  {
+    q: "Za zgięcie stopy w kierunku podeszwowym jest odpowiedzialny między innymi mięsień:",
+    opts: ["płaszczkowaty.", "półścięgnisty.", "półbłoniasty.", "prosty uda."],
+    ans: 0
+  },
+  {
+    q: "Przeciwwskazaniem do wykonywania masażu izometrycznego jest:",
+    opts: ["ograniczenie ruchomości kończyny po zdjęciu opatrunku gipsowego.", "zanik mięśni na skutek ograniczenia aktywności fizycznej.", "spastyczność mięśni jako konsekwencja udaru mózgu.", "osłabienie siły mięśniowej po przebytym urazie."],
+    ans: 2
+  },
+  {
+    q: "Wskazaniem do wykonania masażu izometrycznego u pacjenta jest:",
+    opts: ["siła mięśnia 0 w skali Lovetta.", "zmęczenie powysiłkowe mięśnia.", "osłabienie siły mięśnia po unieruchomieniu.", "osłabienie siły mięśnia po udarze mózgu."],
+    ans: 2
+  },
+  {
+    q: "Badanie podmiotowe pacjenta przed wykonaniem masażu leczniczego obejmuje:",
+    opts: ["oglądanie obszaru ciała, który ma być poddany zabiegowi masażu.", "wywiad dotyczący dolegliwości pacjenta.", "pomiary zakresu ruchomości stawów.", "pomiary obwodów kończyn."],
+    ans: 1
+  },
+  {
+    q: "Który obszar ciała unerwia nerw udowy?",
+    opts: ["Skórę tylnej strony uda i pośladka.", "Mięśnie okolicy przyśrodkowej uda.", "Mięśnie i skórę okolicy przedniej uda.", "Skórę okolicy powyżej więzadła pachwinowego."],
+    ans: 2
+  },
+  {
+    q: "Diagnostyka dla potrzeb masażu w przypadku występowania blizn nie obejmuje oceny:",
+    opts: ["spoistości blizny.", "przesuwalności blizny.", "obecności zrostów głębokich.", "przydatków skóry w okolicy blizny."],
+    ans: 3
+  },
+  {
+    q: "Masaż treningowy to masaż, który:",
+    opts: ["stanowi dla sportowca dodatkowe obciążenie, uwzględnione w tygodniowym planie treningu.", "jest wykonywany następnego dnia po zakończeniu treningu i stosowany do dnia startu.", "jest przeprowadzany w przerwie między treningami i bezpośrednio po zawodach.", "poprzedza rozgrzewkę i jest stosowany bezpośrednio przed startem."],
+    ans: 0
+  },
+  {
+    q: "W masażu lipolitycznym, zalecanym do likwidacji cellulitu, wykorzystuje się techniki masażu:",
+    opts: ["klasycznego i limfatycznego.", "segmentarnego i klasycznego.", "izometrycznego i punktowego.", "segmentarnego i izometrycznego."],
+    ans: 0
+  },
+  {
+    q: "Wskazaniem do masażu gorącymi kamieniami jest:",
+    opts: ["brak czucia powierzchownego.", "uczucie zmęczenia mięśni.", "zakrzepowe zapalenie żył.", "pierwszy trymestr ciąży."],
+    ans: 1
+  },
+  {
+    q: "Masaż Shantala u dwuletniego dziecka z mózgowym porażeniem dziecięcym w stopniu umiarkowanym należy zacząć od opracowania:",
+    opts: ["powłok brzusznych.", "klatki piersiowej.", "grzbietu.", "twarzy."],
+    ans: 1
+  }
+];
+
+const L = ['A', 'B', 'C', 'D'];
+const KEY = 'ms01_v2';
+const $ = id => document.getElementById(id);
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage blocked */ }
+}
+
+let db = load() || { session: null, history: [], stats: {} };
+if (!db.history) db.history = [];
+if (!db.stats) db.stats = {};
+
+// migrate state from the old local file version (ms01_exam_state_v1)
+try {
+  const old = JSON.parse(localStorage.getItem('ms01_exam_state_v1') || 'null');
+  if (old && !db.session) {
+    db.session = newSession('all');
+    db.session.pos = old.currentIndex || 0;
+    Object.entries(old.userAnswers || {}).forEach(([k, v]) => { db.session.answers[k] = v; });
+    save();
+  }
+} catch (e) {}
+
+// stats[q] = { seen, wrong, last } — last: 1 correct, 0 wrong
+function newSession(mode, order) {
+  return {
+    mode, started: Date.now(),
+    order: order || questions.map((_, i) => i),
+    pos: 0, answers: {}
+  };
+}
+
+function sessionScore(s) {
+  let answered = 0, correct = 0;
+  s.order.forEach(q => {
+    const a = s.answers[q];
+    if (a !== undefined) { answered++; if (a === questions[q].ans) correct++; }
+  });
+  return { answered, correct, total: s.order.length };
+}
+
+function archive() {
+  const s = db.session;
+  if (!s) return;
+  const sc = sessionScore(s);
+  if (sc.answered > 0) {
+    db.history.unshift({ mode: s.mode, started: s.started, ended: Date.now(), ...sc });
+    db.history = db.history.slice(0, 50);
+  }
+  db.session = null;
+}
+
+const fmtDate = t => new Date(t).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+
+function wrongPool() {
+  return Object.entries(db.stats).filter(([, v]) => v.last === 0).map(([k]) => +k).filter(i => i < questions.length);
+}
+
+/* ---------- bottom banner ---------- */
+function renderBanner() {
+  const s = db.session, sc = sessionScore(s);
+  $('resume-box').innerHTML = `
+    <div><b>${s.mode === 'wrong' ? 'Powtórka błędnych' : 'Wszystkie pytania'}</b> · od ${fmtDate(s.started)}</div>
+    <div class="muted">Pytanie <span class="mono">${s.pos + 1}/${sc.total}</span> · odpowiedzi <span class="mono">${sc.answered}</span> · poprawne <span class="mono">${sc.correct} (${pct(sc.correct, sc.answered)}%)</span></div>
+    <div class="bar"><i style="width:${pct(sc.answered, sc.total)}%"></i></div>`;
+  const wp = wrongPool().length;
+  $('q-wrong').textContent = `Błędne (${wp})`;
+  $('q-wrong').disabled = wp === 0;
+  const st = Object.values(db.stats);
+  const seen = st.length, mastered = st.filter(v => v.last === 1).length;
+  $('stats').innerHTML = `
+    <div class="stat"><b>${seen}/${questions.length}</b><span>przerobione</span></div>
+    <div class="stat"><b>${mastered}</b><span>ostatnio dobrze</span></div>
+    <div class="stat"><b>${wp}</b><span>do powtórki</span></div>`;
+  const h = $('hist');
+  if (!db.history.length) {
+    h.innerHTML = `<li class="empty muted">Tu pojawią się zakończone sesje: data, liczba odpowiedzi i wynik.</li>`;
+  } else {
+    h.innerHTML = db.history.map(r => `
+      <li><span>${r.mode === 'wrong' ? 'Powtórka błędnych' : 'Wszystkie pytania'}</span>
+      <span class="pct">${pct(r.correct, r.answered)}%</span>
+      <small class="mono">${fmtDate(r.ended)} · ${r.correct}/${r.answered} dobrze · ${r.answered}/${r.total} odp.</small></li>`).join('');
+  }
+  $('btn-clear').hidden = !db.history.length && !seen;
+}
+function setDrawer(open) {
+  $('drawer').hidden = !open; $('scrim').hidden = !open;
+  $('toggle').setAttribute('aria-expanded', String(open));
+}
+$('toggle').onclick = () => setDrawer($('drawer').hidden);
+$('drawer-close').onclick = () => setDrawer(false);
+$('scrim').onclick = () => setDrawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+$('btn-clear').onclick = () => { $('confirm-clear').hidden = false; $('btn-clear').hidden = true; };
+$('clear-no').onclick = () => { $('confirm-clear').hidden = true; $('btn-clear').hidden = false; };
+$('clear-yes').onclick = () => { db.history = []; db.stats = {}; save(); $('confirm-clear').hidden = true; renderQuiz(); };
+
+/* ---------- quiz view ---------- */
+function renderQuiz() {
+  const s = db.session;
+  const qi = s.order[s.pos], item = questions[qi];
+  const ans = s.answers[qi];
+  const sc = sessionScore(s);
+  $('score').textContent = `${sc.correct}/${sc.answered} dobrze`;
+  $('qbar').style.width = pct(sc.answered, sc.total) + '%';
+  $('qlabel').textContent = s.mode === 'wrong'
+    ? `Powtórka ${s.pos + 1} z ${sc.total} · pytanie nr ${qi + 1}`
+    : `Pytanie ${s.pos + 1} z ${sc.total}`;
+  $('qtext').textContent = item.q;
+  const box = $('opts'); box.innerHTML = '';
+  item.opts.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = `<b>${L[i]}.</b><span></span>`;
+    b.lastChild.textContent = t;
+    if (ans !== undefined) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('ok');
+      else if (i === ans) b.classList.add('bad');
+    } else b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+  const fb = $('fb');
+  if (ans === undefined) fb.hidden = true;
+  else {
+    fb.hidden = false;
+    fb.className = 'fb ' + (ans === item.ans ? 'ok' : 'bad');
+    fb.textContent = ans === item.ans ? '✓ Dobra odpowiedź' : `✗ Prawidłowa odpowiedź: ${L[item.ans]}. ${item.opts[item.ans]}`;
+  }
+  $('q-confirm').hidden = true;
+  renderBanner();
+  $('btn-prev').disabled = s.pos === 0;
+  $('btn-skip').disabled = s.pos === s.order.length - 1;
+  $('btn-next-unans').disabled = nextUnanswered() === -1;
+  $('jump-input').max = s.order.length;
+  renderGrid();
+}
+
+function renderGrid() {
+  const s = db.session, g = $('grid');
+  if (!g.parentElement.open) return;
+  g.innerHTML = '';
+  s.order.forEach((qi, p) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = p + 1;
+    const a = s.answers[qi];
+    if (a !== undefined) b.className = a === questions[qi].ans ? 'ok' : 'bad';
+    if (p === s.pos) b.classList.add('cur');
+    b.onclick = () => go(p);
+    g.appendChild(b);
+  });
+}
+document.querySelector('details').addEventListener('toggle', renderGrid);
+
+function choose(i) {
+  const s = db.session, qi = s.order[s.pos];
+  if (s.answers[qi] !== undefined) return;
+  s.answers[qi] = i;
+  const ok = i === questions[qi].ans;
+  const st = db.stats[qi] || { seen: 0, wrong: 0 };
+  st.seen++; if (!ok) st.wrong++; st.last = ok ? 1 : 0;
+  db.stats[qi] = st;
+  save(); renderQuiz();
+}
+function nextUnanswered() {
+  const s = db.session;
+  for (let k = 1; k <= s.order.length; k++) {
+    const p = (s.pos + k) % s.order.length;
+    if (s.answers[s.order[p]] === undefined) return p;
+  }
+  return -1;
+}
+function go(p) {
+  const s = db.session;
+  if (typeof setDrawer === 'function') setDrawer(false);
+  if (p < 0 || p >= s.order.length) return;
+  s.pos = p; save(); renderQuiz();
+  window.scrollTo({ top: 0 });
+}
+$('btn-prev').onclick = () => go(db.session.pos - 1);
+$('btn-skip').onclick = () => go(db.session.pos + 1);
+$('btn-next-unans').onclick = () => { const p = nextUnanswered(); if (p >= 0) go(p); };
+$('q-new').onclick = () => {
+  if (sessionScore(db.session).answered) { $('q-confirm').hidden = false; return; }
+  db.session = newSession('all'); save(); renderQuiz();
+};
+$('q-yes').onclick = () => { archive(); db.session = newSession('all'); save(); $('q-confirm').hidden = true; renderQuiz(); window.scrollTo({ top: 0 }); };
+$('q-no').onclick = () => { $('q-confirm').hidden = true; };
+$('q-wrong').onclick = () => {
+  const pool = wrongPool();
+  if (!pool.length) return;
+  archive(); db.session = newSession('wrong', pool.sort((a, b) => a - b)); save(); renderQuiz(); window.scrollTo({ top: 0 });
+};
+function jump() {
+  const n = parseInt($('jump-input').value, 10), len = db.session.order.length;
+  if (n >= 1 && n <= len) { $('jump-err').textContent = ''; $('jump-input').value = ''; go(n - 1); }
+  else $('jump-err').textContent = `Wpisz numer od 1 do ${len}.`;
+}
+$('btn-jump').onclick = jump;
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') jump(); return; }
+  const m = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
+  if (m !== undefined) choose(m);
+  if (e.key === 'ArrowRight') go(db.session.pos + 1);
+  if (e.key === 'ArrowLeft') go(db.session.pos - 1);
+});
+
+// swipe left/right on the question card
+let tx = null, ty = null;
+document.querySelector('.qcard').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+document.querySelector('.qcard').addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  tx = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(db.session.pos + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+// always open on the last question of the current session
+if (!db.session) db.session = newSession('all');
+if (db.session.pos >= db.session.order.length) db.session.pos = 0;
+renderQuiz();
+</script>

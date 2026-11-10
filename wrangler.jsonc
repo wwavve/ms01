@@ -1,0 +1,8 @@
+﻿{
+  "name": "ms01",
+  "account_id": "66414bd59b8d734258859bbfcb8bf5ad",
+  "compatibility_date": "2026-11-10",
+  "assets": {
+    "directory": "./public"
+  }
+}
