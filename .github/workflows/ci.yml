@@ -32,7 +32,7 @@ jobs:
         run: npx wrangler --version
 
       - name: Check application files
-        run: test -s public/nonexistent.html
+        run: test -s public/index.html
 
       - name: Validate Wrangler deployment
         run: npx wrangler deploy --dry-run
