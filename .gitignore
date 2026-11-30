@@ -51,6 +51,7 @@ build/Release
 # Dependency directories
 
 node_modules/
+npm-debug.log*
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
@@ -160,10 +161,50 @@ dist
 
 # wrangler project
 
-.dev.vars*
+.dev.vars
+.dev.vars.*
 !.dev.vars.example
-.env*
+.env
+.env.*
 !.env.example
 .wrangler/
 
 .wrangler-dry-run/
+# Security / Private keys
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Terraform
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+*.tfplan
+crash.log
+
+# Testing
+
+test-results/
+playwright-report/
+*.log
+
+# Operating systems
+
+.DS_Store
+Thumbs.db
